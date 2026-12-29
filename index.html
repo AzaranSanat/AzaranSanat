@@ -107,7 +107,72 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
 <div class="field full"><div class="notice">پس از ثبت، سفارش در پنل مدیریت ذخیره می‌شود. برای گفت‌وگوی اختصاصی، کد محرمانه‌ای دریافت می‌کنید؛ آن را نگه دارید.</div><button class="btn primary" id="submitOrderBtn" type="submit">ثبت سفارش</button></div></form></div></section>
 <section id="successPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">صفحه اصلی</button><h2>نتیجه ثبت سفارش</h2></div><div class="panel" style="text-align:center"><div style="width:58px;height:58px;border-radius:50%;background:#e8f7ed;color:#16834f;display:grid;place-items:center;margin:4px auto 13px"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div><h2 style="font-size:19px;margin:0">اطلاعات سفارش ثبت شد</h2><p class="desc">سفارش شما با موفقیت در سامانه ذخیره شد.</p><p style="font-size:13px">کد پیگیری: <strong id="orderCode" dir="ltr"></strong></p><p style="font-size:13px">کد محرمانه گفت‌وگو: <strong id="chatSecretCode" dir="ltr" style="overflow-wrap:anywhere"></strong></p><div class="notice">کد محرمانه را نگه دارید. برای مشاهده پیام‌ها یا پاسخ‌دادن، هم کد پیگیری و هم کد محرمانه لازم است.</div><button class="btn primary" onclick="showPage('tracking')">پیگیری سفارش</button> <button class="btn light" onclick="showPage('chat')">گفت‌وگو با فروشنده</button></div></section>
 <section id="trackingPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2>پیگیری سفارش</h2></div><div class="panel"><p class="desc" style="margin:0 0 15px">شناسه سفارش خود را وارد کنید.</p><form id="trackingForm" style="display:flex;gap:9px;flex-wrap:wrap"><input id="trackingCode" required placeholder="شناسه سفارش" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:11px"><button class="btn primary">بررسی وضعیت</button></form><div id="trackingResult" class="hidden"></div></div></section>
-<section id="chatPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2>چت با فروشنده</h2></div><div class="panel"><p class="desc" style="margin:0 0 12px">برای ورود به گفت‌وگوی سفارش، هر دو کد را وارد کنید.</p><form id="chatAccessForm" style="display:grid;grid-template-columns:1fr;gap:9px"><input id="chatTrackingCode" placeholder="کد پیگیری AS-..." required style="border:1px solid var(--line);border-radius:10px;padding:11px"><input id="chatSecretInput" placeholder="کد محرمانه گفت‌وگو" required style="border:1px solid var(--line);border-radius:10px;padding:11px"><button class="btn light">نمایش گفت‌وگو</button></form><div id="chatMessages" class="chat-box"><div class="empty" style="border:0;background:transparent;padding:35px 5px"><strong>گفت‌وگو هنوز بارگذاری نشده است</strong></div></div><form id="chatForm" style="display:flex;gap:8px"><input id="chatInput" placeholder="پیام شما..." required maxlength="2000" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px"><button class="btn primary">ارسال</button></form></div></section>
+<section id="chatPage" class="page">
+  <div class="back-row">
+    <button class="btn light" onclick="showPage('home')">← بازگشت</button>
+    <h2>پشتیبانی آذران صنعت</h2>
+  </div>
+
+  <div class="chat-welcome">
+    <div class="chat-welcome-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+      </svg>
+    </div>
+    <div>
+      <strong>ارتباط مستقیم با آذران صنعت</strong>
+      <p>پرسش‌ها و پیام‌های مربوط به سفارش خود را از این قسمت پیگیری کنید.</p>
+    </div>
+    <span class="support-status">پشتیبانی</span>
+  </div>
+
+  <div class="chat-section-title">
+    <div>
+      <h3>سفارش‌های شما</h3>
+      <p>گفت‌وگوهای مربوط به سفارش‌ها</p>
+    </div>
+  </div>
+
+  <div class="panel customer-orders">
+    <div class="customer-order-preview">
+      <div class="order-preview-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h18v13H3zM7 7V4h10v3"/>
+          <path d="M8 12h8M8 16h5"/>
+        </svg>
+      </div>
+      <div class="order-preview-content">
+        <strong>گفت‌وگوی سفارش‌ها</strong>
+        <span>پس از اتصال سیستم سفارش‌ها، سفارش‌های شما اینجا نمایش داده می‌شوند.</span>
+      </div>
+    </div>
+    <div class="order-preview-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7"/>
+        <path d="M8 10h8M8 14h5"/>
+      </svg>
+      <strong>هنوز گفت‌وگویی نمایش داده نمی‌شود</strong>
+      <p>بعد از اتصال فنی، از همین قسمت می‌توانید وارد گفت‌وگوی سفارش‌های خود شوید.</p>
+    </div>
+  </div>
+
+  <!-- عناصر فعلی برای سازگاری با کد JavaScript حفظ شده‌اند -->
+  <div class="hidden">
+    <form id="chatAccessForm">
+      <input id="chatTrackingCode">
+      <input id="chatSecretInput">
+      <button type="submit">ورود</button>
+    </form>
+    <div id="chatMessages"></div>
+    <form id="chatForm">
+      <input id="chatInput">
+      <button type="submit">ارسال</button>
+    </form>
+  </div>
+</section>
 <section id="adminLoginPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← صفحه اصلی</button><h2>ورود مدیریت</h2></div><div class="panel" style="max-width:480px;margin:auto"><h3 style="margin-top:0">ورود صاحب فروشگاه</h3><p class="desc">این بخش فقط برای حساب مدیریتی است که از قبل در Supabase تعریف می‌شود. ثبت‌نام عمومی مدیر وجود ندارد.</p><form id="adminLoginForm" class="form-grid" style="grid-template-columns:1fr"><div class="field"><label for="adminEmail">ایمیل مدیر</label><input id="adminEmail" type="email" required autocomplete="username" placeholder="ایمیل حساب مدیر"></div><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" required autocomplete="current-password" placeholder="رمز عبور"></div><div class="notice">ورود با حساب اختصاصی مدیر انجام می‌شود و دسترسی فقط پس از تأیید شناسه حساب در فهرست مدیران فعال خواهد شد.</div><button class="btn primary" type="submit">ورود به پنل</button></form></div></section>
 <section id="adminPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">مشاهده فروشگاه</button><h2>پنل مدیریت</h2></div><div class="panel"><h3 style="margin-top:0">داشبورد مدیریت</h3><div class="admin-actions"><button class="btn primary" onclick="showAdminTab('orders')">مدیریت سفارش‌ها</button><button class="btn light" onclick="showAdminTab('products')">مدیریت محصولات</button></div></div><div id="adminOrdersTab" class="panel" style="margin-top:16px"><div class="section-head"><div><h3 style="margin:0">سفارش‌های ثبت‌شده</h3><p class="desc">مشاهده سفارش‌ها، تغییر وضعیت و گفت‌وگو با مشتری</p></div><button class="btn light" onclick="loadAdminOrders()">بروزرسانی</button></div><div id="adminOrdersList"><div class="empty">در حال دریافت سفارش‌ها...</div></div></div><div id="adminProductsTab" class="hidden"><div class="panel"><h3 style="margin-top:0">ثبت و مدیریت محصولات</h3><p class="desc">محصولات پس از ذخیره در فروشگاه نمایش داده می‌شوند.</p><form id="productAdminForm" class="form-grid" style="margin-top:18px"><input type="hidden" id="editProductId"><div class="field full"><label for="pTitle">عنوان محصول *</label><input id="pTitle" required maxlength="140" placeholder="مثلاً دستگاه ..."></div><div class="field"><label for="pCategory">دسته‌بندی *</label><select id="pCategory" required><option value="services">خدمات</option><option value="equipment">تجهیزات</option><option value="machinery">ماشین‌آلات</option></select></div><div class="field"><label for="pPriceType">نوع قیمت *</label><select id="pPriceType"><option value="fixed">قیمت مشخص</option><option value="inquiry">استعلام قیمت</option></select></div><div class="field" id="priceField"><label for="pPrice">قیمت (تومان)</label><input id="pPrice" type="number" min="0" step="1" required placeholder="مثلاً 25000000"></div><div class="field"><label for="pImage">تصویر محصول</label><input id="pImage" type="file" accept="image/*"></div><div class="field full"><label for="pImageUrl">آدرس تصویر (اختیاری)</label><input id="pImageUrl" type="url" placeholder="https://..."></div><div class="field full"><label for="pDescription">توضیحات</label><textarea id="pDescription" placeholder="توضیحات محصول"></textarea></div><div class="field full"><label for="pSpecs">مشخصات فنی (هر مورد در یک خط، به شکل: عنوان: مقدار)</label><textarea id="pSpecs" placeholder="توان: ...&#10;ظرفیت: ...&#10;ابعاد: ..."></textarea></div><div class="field full" style="display:flex;gap:9px;flex-direction:row;flex-wrap:wrap"><button class="btn primary" id="saveProductBtn" type="submit">ذخیره محصول</button><button class="btn light hidden" id="cancelEditBtn" type="button" onclick="resetProductForm()">لغو ویرایش</button></div></form><div class="notice">فقط حساب مدیر تأییدشده امکان ثبت، ویرایش و حذف محصول را دارد. تصاویر در فضای product-images ذخیره می‌شوند.</div></div><div class="panel" style="margin-top:16px"><div class="section-head"><div><h3 style="margin:0">محصولات ثبت‌شده</h3><p class="desc">مدیریت و ویرایش محصولات فروشگاه</p></div><button class="btn light" onclick="loadAdminProducts()">بروزرسانی</button></div><div id="adminProductsList"><div class="empty">در حال دریافت فهرست محصولات...</div></div></div></div><div style="margin-top:15px"><button class="btn light" onclick="logoutAdmin()">خروج از پنل</button></div></section>
 </main>
