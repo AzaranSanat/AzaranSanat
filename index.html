@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3828">
+<meta name="description" content="AzaranSanat؛ فروشگاه تخصصی ماشین‌آلات و تجهیزات کشاورزی آذران صنعت">
+<title>AzaranSanat | آذران صنعت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#16834f;--g2:#20a765;--deep:#0c3828;--ink:#17231d;--muted:#75827a;--line:#e7eee9;--soft:#f4f8f5;--shadow:0 12px 35px rgba(13,57,38,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fbfdfb;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;padding-bottom:86px}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+.topbar{background:var(--deep);color:#d8eee1;font-size:12px;padding:9px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:linear-gradient(115deg,#0b3023,#104832 62%,#0c3828);color:white;position:relative;overflow:hidden}header:before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(76,220,139,.12);border-radius:50%;left:-150px;top:-270px;box-shadow:0 0 0 35px rgba(76,220,139,.035),0 0 0 75px rgba(76,220,139,.025)}
+.head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:27px 0 23px;gap:18px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border:1px solid rgba(76,220,139,.45);border-radius:15px;display:grid;place-items:center;color:#55df91;box-shadow:0 0 24px rgba(44,211,119,.15)}.brand-mark svg{width:29px;height:29px}.brand-name{font-size:clamp(23px,4vw,34px);font-weight:900;letter-spacing:.3px;text-shadow:0 0 18px rgba(61,235,135,.38)}.brand-sub{font-size:11px;color:#b8d7c5;margin-top:1px}
+.head-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn svg{width:18px;height:18px}.primary{background:var(--g2);color:white;box-shadow:0 7px 18px rgba(32,167,101,.2)}.primary:hover{background:#159456;transform:translateY(-1px)}.ghost{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:white}.light{background:#eaf6ee;color:#126b40}.outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{position:relative;z-index:1;padding:13px 0 43px;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#6be39e;font-size:12px;font-weight:700}.eyebrow:before{content:"";width:22px;height:1px;background:#6be39e}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.55;margin:9px 0 8px;font-weight:900}.hero p{color:#c5ddce;margin:0;line-height:2;font-size:14px;max-width:590px}.searchbar{margin-top:22px;background:white;border-radius:15px;padding:6px;display:flex;max-width:570px;box-shadow:0 12px 35px rgba(0,0,0,.13)}.searchbar input{border:0;outline:0;flex:1;min-width:0;padding:10px 12px;color:var(--ink);background:transparent}
+main{padding-top:27px}.section{margin:0 0 35px;scroll-margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.section-title{font-size:20px;font-weight:900;margin:0}.desc{font-size:12px;color:var(--muted);margin:4px 0 0}.text-link{color:var(--g);font-size:12px;font-weight:700;background:none;border:0}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.category{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;display:flex;align-items:center;gap:14px;text-align:right;box-shadow:0 5px 20px rgba(12,56,40,.025);transition:.2s}.category:hover{border-color:#b9dfc7;transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:49px;height:49px;border-radius:14px;background:#eaf7ef;color:var(--g);display:grid;place-items:center;flex:none}.cat-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.category strong{display:block;font-size:14px}.category small{color:var(--muted);font-size:11px}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.empty{grid-column:1/-1;background:white;border:1px dashed #cbd9cf;border-radius:18px;padding:34px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:#34483b;font-size:14px}.empty p{font-size:12px;margin:6px 0 0;line-height:1.9}.product-card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 20px rgba(12,56,40,.035)}.product-image{height:170px;background:linear-gradient(135deg,#edf5ef,#e3eee6);display:grid;place-items:center;color:#83ad91}.product-image svg{width:48px;height:48px;stroke:currentColor;fill:none;stroke-width:1.2}.product-info{padding:14px}.product-info h3{margin:0 0 6px;font-size:14px}.product-info p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}.product-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}.price{font-size:12px;font-weight:800;color:var(--g)}
+.info-strip{background:#eff7f1;border:1px solid #e0eee4;border-radius:17px;padding:18px 20px;display:flex;align-items:center;gap:13px}.info-strip svg{width:28px;height:28px;color:var(--g);flex:none}.info-strip strong{font-size:13px}.info-strip p{margin:3px 0 0;color:#627368;font-size:11px;line-height:1.8}
+.page{display:none}.page.active{display:block}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.back-row{display:flex;align-items:center;gap:10px;margin-bottom:18px}.back-row h2{font-size:20px;margin:0}.hidden{display:none!important}
+.cart-row{display:grid;grid-template-columns:70px 1fr auto;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:70px;height:65px;background:var(--soft);border-radius:12px;display:grid;place-items:center;color:#7eaa8a}.cart-row h3{font-size:13px;margin:0 0 5px}.cart-row small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:white;border-radius:7px;color:var(--g)}.remove{border:0;background:none;color:#b45d5d;font-size:11px;margin-top:5px}.cart-total{display:flex;justify-content:space-between;padding:18px 0;font-weight:800}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe8e1;border-radius:10px;padding:11px 12px;outline:0;background:#fff}.field input:focus,.field textarea:focus,.field select:focus{border-color:#76bd90;box-shadow:0 0 0 3px #eaf7ef}.field textarea{min-height:90px;resize:vertical}.notice{font-size:11px;line-height:1.9;color:#748078;background:#f5f8f5;padding:11px 13px;border-radius:10px;margin:13px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0}.step{position:relative;text-align:center;color:#aab5ad;font-size:11px;padding-top:30px}.step:before{content:"";position:absolute;top:0;right:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:#e7ece8;border:3px solid #e7ece8;z-index:1}.step:not(:last-child):after{content:"";position:absolute;top:8px;right:calc(50% + 12px);width:calc(100% - 22px);height:2px;background:#e7ece8}.step.done,.step.current{color:var(--g);font-weight:800}.step.done:before,.step.current:before{background:var(--g);border-color:#d8f1e1}.step.done:after{background:var(--g)}
+.chat-box{height:300px;overflow:auto;background:#f7faf7;border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}.bubble{max-width:82%;padding:10px 12px;border-radius:12px;margin:8px 0;font-size:12px;line-height:1.8}.bubble.customer{background:#e4f5e9;margin-right:auto}.bubble.seller{background:white;border:1px solid var(--line);margin-left:auto}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.admin-stat{background:#f4f8f5;border:1px solid var(--line);border-radius:13px;padding:16px}.admin-stat strong{display:block;color:var(--g);font-size:20px}.admin-stat span{font-size:11px;color:var(--muted)}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-align:center;font-size:11px;line-height:2}footer strong{color:white;font-size:14px}
+.bottom-nav{position:fixed;bottom:0;right:0;left:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -8px 25px rgba(12,56,40,.06)}.nav-item{border:0;background:none;color:#8a978e;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:3px}.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:var(--g);font-weight:800}.toast{position:fixed;bottom:95px;left:50%;transform:translate(-50%,20px);background:#173f2d;color:white;padding:11px 16px;border-radius:11px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.wrap{width:min(100% - 28px,560px)}.head{padding:21px 0 15px}.brand-mark{width:42px;height:42px}.head-actions .btn{padding:9px 11px;font-size:11px}.hero{padding:14px 0 31px}.hero p{font-size:12px}.category-grid{gap:9px}.category{padding:13px 10px;gap:9px;flex-direction:column;text-align:center}.cat-icon{width:43px;height:43px}.category strong{font-size:12px}.category small{font-size:10px}.products-grid{grid-template-columns:1fr 1fr;gap:10px}.product-image{height:120px}.product-info{padding:11px}.product-info h3{font-size:12px}.product-foot{align-items:flex-start;flex-direction:column}.product-foot .btn{width:100%}.section-title{font-size:18px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cart-row{grid-template-columns:55px 1fr auto;gap:9px}.cart-thumb{width:55px;height:55px}.steps{gap:1px}.step{font-size:9px}.info-strip{padding:14px}.topbar .wrap{justify-content:center}.searchbar{margin-top:17px}.admin-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.products-grid{grid-template-columns:1fr}.head-actions .ghost{display:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>فروشگاه تخصصی محصولات آذران صنعت</span><span>کیفیت، تخصص و پشتیبانی مستقیم</span></div></div>
+<header><div class="wrap">
+  <div class="head">
+    <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24c5-1 7-5 8-11 5 2 9 6 9 12"/><path d="M7 25c5-4 9-6 17-6M15 12c1-3 4-5 8-6-1 4-3 7-7 8"/></svg></div><div><div class="brand-name">AzaranSanat</div><div class="brand-sub">آذران صنعت | همراه کشاورزی نوین</div></div></div>
+    <div class="head-actions"><button class="btn ghost" onclick="showPage('tracking')">پیگیری سفارش</button><button class="btn primary" onclick="showPage('cart')">سبد خرید <span id="cartCount">۰</span></button></div>
+  </div>
+  <div class="hero"><span class="eyebrow">AZARAN SANAT STORE</span><h1>تجهیزات مطمئن،<br>برای کشاورزی پربازده</h1><p>فروشگاه اختصاصی محصولات آذران صنعت؛ محصولات و تجهیزات موردنیاز خود را مشاهده کنید و برای ثبت سفارش با ما در ارتباط باشید.</p><div class="searchbar"><input id="searchInput" type="search" placeholder="جست‌وجوی محصول..." aria-label="جست‌وجوی محصول"><button class="btn primary" onclick="searchProducts()">جست‌وجو</button></div></div>
+</div></header>
+<main class="wrap">
+<section id="homePage" class="page active">
+  <section class="section"><div class="section-head"><div><h2 class="section-title">دسته‌بندی محصولات</h2><p class="desc">برای مشاهده محصولات هر بخش انتخاب کنید</p></div></div>
+  <div class="category-grid">
+    <button class="category" onclick="filterCategory('services')"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z"/></svg></span><span><strong>خدمات</strong><small>خدمات تخصصی آذران صنعت</small></span></button>
+    <button class="category" onclick="filterCategory('equipment')"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><strong>تجهیزات</strong><small>قطعات و تجهیزات کشاورزی</small></span></button>
+    <button class="category" onclick="filterCategory('machinery')"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M3 16h18l-2-6h-5l-2-4H7l-2 7H3z"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M10 6V4h4"/></svg></span><span><strong>ماشین‌آلات</strong><small>ماشین‌آلات و ادوات کشاورزی</small></span></button>
+  </div></section>
+  <section class="section"><div class="section-head"><div><h2 class="section-title">جدیدترین محصولات</h2><p class="desc">آخرین محصولات اضافه‌شده به فروشگاه</p></div><button class="text-link" onclick="showPage('catalog')">همه محصولات ←</button></div><div id="latestProducts" class="products-grid"><div class="empty"><strong>هنوز محصولی ثبت نشده است</strong><p>پس از اضافه شدن محصولات واقعی آذران صنعت، جدیدترین موارد در این قسمت نمایش داده می‌شوند.</p></div></div></section>
+  <section class="section"><div class="info-strip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>ثبت سفارش و هماهنگی مستقیم</strong><p>پس از ثبت سفارش، اطلاعات برای بررسی ارسال می‌شود و هماهنگی نهایی از طریق تماس با شما انجام خواهد شد. پرداخت آنلاین در این سایت در نظر گرفته نشده است.</p></div></div></section>
+</section>
+<section id="catalogPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2 id="catalogTitle">همه محصولات</h2></div><div id="catalogProducts" class="products-grid"><div class="empty"><strong>محصولی برای نمایش وجود ندارد</strong><p>محصولات فعال ثبت‌شده در پایگاه داده در این قسمت نمایش داده می‌شوند.</p></div></div></section>
+<section id="cartPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2>سبد خرید</h2></div><div class="panel"><div id="cartItems"></div><div id="cartSummary" class="hidden"><div class="cart-total"><span>جمع کل</span><span id="cartTotal">۰ تومان</span></div><button class="btn primary" style="width:100%" onclick="showPage('checkout')">ثبت سفارش</button></div></div></section>
+<section id="checkoutPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('cart')">← بازگشت به سبد</button><h2>اطلاعات تحویل سفارش</h2></div><div class="panel"><p class="desc" style="margin:0 0 17px">لطفاً اطلاعات تماس و محل تحویل را وارد کنید.</p><form id="checkoutForm" class="form-grid">
+<div class="field"><label for="fullName">نام و نام خانوادگی *</label><input id="fullName" required autocomplete="name" placeholder="نام کامل"></div>
+<div class="field"><label for="mobile">شماره موبایل *</label><input id="mobile" required inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx" maxlength="11"></div>
+<div class="field"><label for="province">استان *</label><input id="province" required placeholder="استان"></div><div class="field"><label for="city">شهر *</label><input id="city" required placeholder="شهر"></div>
+<div class="field full"><label for="address">آدرس محل تحویل *</label><textarea id="address" required placeholder="آدرس دقیق محل تحویل"></textarea></div><div class="field full"><label for="notes">توضیحات (اختیاری)</label><textarea id="notes" placeholder="توضیحات تکمیلی درباره سفارش"></textarea></div>
+<div class="field full"><div class="notice">ثبت سفارش واقعی، ارسال اطلاعات برای مدیر و کد پیگیری دائمی پس از اتصال امن Supabase فعال می‌شود. این نسخه فقط رابط کاربری را آماده می‌کند.</div><button class="btn primary" type="submit">ثبت اطلاعات سفارش</button></div></form></div></section>
+<section id="successPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">صفحه اصلی</button><h2>نتیجه ثبت سفارش</h2></div><div class="panel" style="text-align:center"><div style="width:58px;height:58px;border-radius:50%;background:#e8f7ed;color:#16834f;display:grid;place-items:center;margin:4px auto 13px"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div><h2 style="font-size:19px;margin:0">اطلاعات سفارش ثبت شد</h2><p class="desc">این شناسه فقط برای پیش‌نمایش همین مرورگر است و هنوز در سرور ذخیره نشده است.</p><p style="font-size:13px">شناسه سفارش: <strong id="orderCode" dir="ltr"></strong></p><div class="notice">برای پیگیری واقعی از هر دستگاه، اتصال دیتابیس و پنل مدیریت لازم است.</div><button class="btn primary" onclick="showPage('tracking')">پیگیری سفارش</button></div></section>
+<section id="trackingPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2>پیگیری سفارش</h2></div><div class="panel"><p class="desc" style="margin:0 0 15px">شناسه سفارش خود را وارد کنید.</p><form id="trackingForm" style="display:flex;gap:9px;flex-wrap:wrap"><input id="trackingCode" required placeholder="شناسه سفارش" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:11px"><button class="btn primary">بررسی وضعیت</button></form><div id="trackingResult" class="hidden"></div><div class="notice">وضعیت زنده سفارش پس از اتصال Supabase فعال خواهد شد.</div></div></section>
+<section id="chatPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2>چت با فروشنده</h2></div><div class="panel"><p class="desc" style="margin:0">برای ارتباط با فروشنده پیام خود را بنویسید.</p><div id="chatMessages" class="chat-box"><div class="empty" style="border:0;background:transparent;padding:35px 5px"><strong>گفت‌وگو هنوز شروع نشده است</strong><p>ارسال و دریافت واقعی پیام بعد از اتصال دیتابیس فعال می‌شود.</p></div></div><form id="chatForm" style="display:flex;gap:8px"><input id="chatInput" placeholder="پیام شما..." required style="flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px"><button class="btn primary">ارسال</button></form><div class="notice">این بخش فعلاً نمایشی است؛ پیام‌ها به فروشنده ارسال نمی‌شوند.</div></div></section>
+<section id="adminLoginPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← صفحه اصلی</button><h2>ورود مدیریت</h2></div><div class="panel" style="max-width:480px;margin:auto"><h3 style="margin-top:0">ورود صاحب فروشگاه</h3><p class="desc">این بخش فقط برای حساب مدیریتی است که از قبل در Supabase تعریف می‌شود. ثبت‌نام عمومی مدیر وجود ندارد.</p><form id="adminLoginForm" class="form-grid" style="grid-template-columns:1fr"><div class="field"><label for="adminEmail">ایمیل مدیر</label><input id="adminEmail" type="email" required autocomplete="username" placeholder="ایمیل حساب مدیر"></div><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" required autocomplete="current-password" placeholder="رمز عبور"></div><div class="notice">ورود با حساب اختصاصی مدیر انجام می‌شود و دسترسی فقط پس از تأیید شناسه حساب در فهرست مدیران فعال خواهد شد.</div><button class="btn primary" type="submit">ورود به پنل</button></form></div></section>
+<section id="adminPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">مشاهده فروشگاه</button><h2>پنل مدیریت</h2></div><div class="panel"><h3 style="margin-top:0">مدیریت آذران صنعت</h3><p class="desc">پس از اتصال Supabase، صاحب فروشگاه می‌تواند محصولات، سفارش‌ها و پیام‌ها را از این قسمت مدیریت کند.</p><div class="admin-grid"><div class="admin-stat"><strong>—</strong><span>محصولات</span></div><div class="admin-stat"><strong>—</strong><span>سفارش‌های جدید</span></div><div class="admin-stat"><strong>—</strong><span>پیام‌های خوانده‌نشده</span></div></div><div class="admin-actions"><button class="btn primary" onclick="toast('مدیریت محصولات پس از اتصال Supabase فعال می‌شود.')">مدیریت محصولات</button><button class="btn outline" onclick="toast('مدیریت سفارش‌ها پس از اتصال Supabase فعال می‌شود.')">مدیریت سفارش‌ها</button><button class="btn outline" onclick="toast('مدیریت پیام‌ها پس از اتصال Supabase فعال می‌شود.')">مدیریت پیام‌ها</button></div><div class="notice">این پنل در این نسخه فقط ساختار ظاهری است و تا زمان پیاده‌سازی احراز هویت و قوانین RLS، نباید برای مدیریت واقعی استفاده شود.</div><button class="btn light" onclick="logoutAdmin()">خروج از پنل</button></div></section>
+</main>
+<footer><div class="wrap"><strong>AzaranSanat | آذران صنعت</strong><br>فروشگاه تخصصی ماشین‌آلات و تجهیزات کشاورزی<br>© تمامی حقوق برای آذران صنعت محفوظ است. <button class="text-link" style="margin-right:10px" onclick="showPage('adminLogin')">ورود مدیریت</button></div></footer>
+<nav class="bottom-nav" aria-label="منوی اصلی">
+<button class="nav-item" data-nav="services" onclick="filterCategory('services')"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z"/></svg><span>خدمات</span></button>
+<button class="nav-item" data-nav="equipment" onclick="filterCategory('equipment')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg><span>تجهیزات</span></button>
+<button class="nav-item" data-nav="machinery" onclick="filterCategory('machinery')"><svg viewBox="0 0 24 24"><path d="M3 16h18l-2-6h-5l-2-4H7l-2 7H3z"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg><span>ماشین‌آلات</span></button>
+<button class="nav-item" data-nav="chat" onclick="showPage('chat')"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>چت با فروشنده</span></button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+const SUPABASE_URL = 'https://gvfutkduocqplltqfgeg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_eFE0vVUaJSuQby3JwCuhcA_EsboArqX';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let products=[];
+let cart=[];
+let lastOrder=null;
+let adminSession=false;
+const categoryNames={services:'خدمات',equipment:'تجهیزات',machinery:'ماشین‌آلات'};
+const pages=['home','catalog','cart','checkout','success','tracking','chat','adminLogin','admin'];
+function showPage(name){
+  if(name==='admin'&&!adminSession){name='adminLogin';}
+  pages.forEach(p=>{const el=document.getElementById(p+'Page');if(el)el.classList.toggle('active',p===name)});
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='cart')renderCart();
+}
+function filterCategory(cat){
+  document.getElementById('catalogTitle').textContent=categoryNames[cat];
+  renderProducts(products.filter(p=>p.category===cat),'catalogProducts');
+  showPage('catalog');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.nav===cat));
+}
+function renderProducts(items,target){
+  const box=document.getElementById(target);
+  if(!items.length){box.innerHTML='<div class="empty"><strong>هنوز محصولی در این بخش ثبت نشده است</strong><p>محصولات واقعی پس از ثبت در پنل مدیریت اینجا نمایش داده می‌شوند.</p></div>';return;}
+  box.innerHTML=items.map(p=>`<article class="product-card"><div class="product-image" aria-label="تصویر محصول">${p.image_url?`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.title)}" style="width:100%;height:100%;object-fit:cover">`:'<svg viewBox="0 0 48 48"><path d="M7 33h34M11 33V19h26v14M17 19v-7h14v7M17 26h14"/></svg>'}</div><div class="product-info"><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description||'')}</p><div class="product-foot"><span class="price">${p.price_type==='inquiry'||p.price==null?'استعلام قیمت':formatMoney(p.price)+' تومان'}</span><button class="btn primary" onclick="addToCart('${p.id}')">افزودن به سبد</button></div></div></article>`).join('');
+}
+async function loadProducts(){
+  const latest=document.getElementById('latestProducts');
+  latest.innerHTML='<div class="empty"><strong>در حال دریافت محصولات...</strong></div>';
+  const {data,error}=await supabaseClient.from('products')
+    .select('id,title,description,category,price,price_type,image_url,technical_specs,created_at,is_active')
+    .eq('is_active',true).order('created_at',{ascending:false});
+  if(error){
+    latest.innerHTML='<div class="empty"><strong>دریافت محصولات انجام نشد</strong><p>اتصال برقرار نشد یا دسترسی جدول نیاز به بررسی دارد.</p></div>';
+    console.error('Products load error:',error);
+    return;
+  }
+  products=data||[];
+  renderProducts(products.slice(0,3),'latestProducts');
+  if(document.getElementById('catalogPage').classList.contains('active'))renderProducts(products,'catalogProducts');
+}
+async function checkAdminSession(){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(!session){adminSession=false;return;}
+  const {data,error}=await supabaseClient.rpc('is_admin');
+  adminSession=!error&&data===true;
+  if(adminSession){showPage('admin');}
+  else{await supabaseClient.auth.signOut();}
+}
+function searchProducts(){const q=document.getElementById('searchInput').value.trim().toLowerCase();document.getElementById('catalogTitle').textContent='نتایج جست‌وجو';renderProducts(products.filter(p=>(p.title+' '+(p.description||'')).toLowerCase().includes(q)),'catalogProducts');showPage('catalog');}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCartCount();toast('محصول به سبد خرید اضافه شد.');}
+function updateCartCount(){document.getElementById('cartCount').textContent=fa(cart.reduce((s,p)=>s+p.qty,0));}
+function renderCart(){
+ const box=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');
+ if(!cart.length){box.innerHTML='<div class="empty"><strong>سبد خرید شما خالی است</strong><p>برای افزودن محصول، ابتدا از دسته‌بندی‌ها دیدن کنید.</p><button class="btn light" style="margin-top:12px" onclick="showPage(\'home\')">رفتن به فروشگاه</button></div>';sum.classList.add('hidden');return;}
+ box.innerHTML=cart.map(p=>`<div class="cart-row"><div class="cart-thumb"><svg viewBox="0 0 24 24" width="27" fill="none" stroke="currentColor"><path d="M3 17h18M6 17V8h12v9M9 8V5h6v3"/></svg></div><div><h3>${escapeHTML(p.title)}</h3><small>${p.price_type==='inquiry'||p.price==null?'استعلام قیمت':formatMoney(p.price)+' تومان'}</small><div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${fa(p.qty)}</span><button onclick="changeQty('${p.id}',1)">+</button></div><button class="remove" onclick="removeCart('${p.id}')">حذف محصول</button></div><strong class="price">${p.price?formatMoney(p.price*p.qty)+' تومان':'—'}</strong></div>`).join('');
+ const total=cart.reduce((s,p)=>s+(Number(p.price)||0)*p.qty,0);document.getElementById('cartTotal').textContent=formatMoney(total)+' تومان';sum.classList.remove('hidden');
+}
+function changeQty(id,d){const p=cart.find(x=>x.id===id);if(!p)return;p.qty+=d;if(p.qty<1)removeCart(id);else{updateCartCount();renderCart();}}
+function removeCart(id){cart=cart.filter(p=>p.id!==id);updateCartCount();renderCart();}
+function formatMoney(n){return Number(n).toLocaleString('fa-IR');}
+function fa(n){return Number(n).toLocaleString('fa-IR');}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+document.getElementById('checkoutForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!cart.length){toast('سبد خرید خالی است.');showPage('cart');return;}
+ const mobile=document.getElementById('mobile').value.trim();if(!/^09\d{9}$/.test(mobile)){toast('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.');return;}
+ lastOrder={code:'AS-'+Math.floor(100000+Math.random()*900000),status:0,items:cart.map(x=>({...x})),name:document.getElementById('fullName').value,mobile};
+ document.getElementById('orderCode').textContent=lastOrder.code;document.getElementById('trackingCode').value=lastOrder.code;cart=[];updateCartCount();showPage('success');
+});
+document.getElementById('trackingForm').addEventListener('submit',e=>{
+ e.preventDefault();const code=document.getElementById('trackingCode').value.trim();const box=document.getElementById('trackingResult');box.classList.remove('hidden');
+ if(!lastOrder||code!==lastOrder.code){box.innerHTML='<div class="notice">سفارشی با این شناسه در پیش‌نمایش فعلی پیدا نشد. پیگیری واقعی پس از اتصال Supabase فعال می‌شود.</div>';return;}
+ const labels=['در حال آماده‌سازی','ارسال شده','تحویل داده شده'];box.innerHTML='<div class="steps">'+labels.map((x,i)=>`<div class="step ${i<lastOrder.status?'done':i===lastOrder.status?'current':''}">${x}</div>`).join('')+'</div><p class="desc">وضعیت فعلی: <strong style="color:var(--g)">'+labels[lastOrder.status]+'</strong></p>';
+});
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('chatInput').value.trim();if(!v)return;toast('چت هنوز به سرور متصل نیست؛ پیام ارسال نشد.');});
+document.getElementById('adminLoginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=e.currentTarget.querySelector('button[type="submit"]');
+ button.disabled=true;button.textContent='در حال ورود...';
+ const email=document.getElementById('adminEmail').value.trim();
+ const password=document.getElementById('adminPassword').value;
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){toast('ورود انجام نشد؛ ایمیل و رمز عبور را بررسی کنید.');button.disabled=false;button.textContent='ورود به پنل';return;}
+ const {data:isAdmin,error:roleError}=await supabaseClient.rpc('is_admin');
+ if(roleError||isAdmin!==true){
+   await supabaseClient.auth.signOut();
+   toast('این حساب دسترسی مدیریت فروشگاه را ندارد.');
+   button.disabled=false;button.textContent='ورود به پنل';return;
+ }
+ adminSession=true;button.disabled=false;button.textContent='ورود به پنل';
+ toast('ورود مدیر با موفقیت انجام شد.');showPage('admin');
+});
+async function logoutAdmin(){
+ await supabaseClient.auth.signOut();adminSession=false;showPage('home');
+}
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+ if(!session)adminSession=false;
+});
+loadProducts();
+checkAdminSession();
+</script>
+</body>
+</html>
