@@ -151,7 +151,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
   const mobile=document.getElementById('mobile').value.trim();if(!/^09\d{9}$/.test(mobile)){toast('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.');return;}
  const btn=document.getElementById('submitOrderBtn');btn.disabled=true;btn.textContent='در حال ثبت سفارش...';
  try{
-  const secret=crypto.randomUUID()+crypto.randomUUID().replace(/-/g,'');
+  const secret='AS-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
   const items=cart.map(x=>({product_id:x.id,quantity:x.qty}));
   const {data,error}=await supabaseClient.rpc('create_order',{
    p_customer_name:document.getElementById('fullName').value.trim(),
