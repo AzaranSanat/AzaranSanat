@@ -204,16 +204,8 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
   </svg>
 </button>
 
-<button type="button" class="copy-code" onclick="copyCode('chatSecretCode')">
-  <span class="copy-code-info">
-    <small>کد محرمانه گفت‌وگو · برای کپی لمس کنید</small>
-    <strong id="chatSecretCode" dir="ltr"></strong>
-  </span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="8" y="8" width="13" height="13" rx="2"/>
-    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
-  </svg>
-</button><div class="notice">کد محرمانه را نگه دارید. برای مشاهده پیام‌ها یا پاسخ‌دادن، هم کد پیگیری و هم کد محرمانه لازم است.</div><button class="btn primary" onclick="showPage('tracking')">پیگیری سفارش</button> <button class="btn light" onclick="showPage('chat')">گفت‌وگو با فروشنده</button></div></section>
+<span id="orderCode" class="hidden"></span>
+<span id="chatSecretCode" class="hidden"></span><div class="notice">کد محرمانه را نگه دارید. برای مشاهده پیام‌ها یا پاسخ‌دادن، هم کد پیگیری و هم کد محرمانه لازم است.</div><button class="btn primary" onclick="showPage('tracking')">پیگیری سفارش</button> <button class="btn light" onclick="showPage('chat')">گفت‌وگو با فروشنده</button></div></section>
 <section id="trackingPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2>پیگیری سفارش</h2></div><div class="panel"><p class="desc" style="margin:0 0 15px">شناسه سفارش خود را وارد کنید.</p><form id="trackingForm" style="display:flex;gap:9px;flex-wrap:wrap"><input id="trackingCode" required placeholder="شناسه سفارش" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:11px"><button class="btn primary">بررسی وضعیت</button></form><div id="trackingResult" class="hidden"></div></div></section>
 <section id="chatPage" class="page">
   <div class="back-row">
