@@ -74,6 +74,94 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
   flex:none;
   color:var(--g);
 }
+.chat-welcome{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:20px;
+  border-radius:18px;
+  background:linear-gradient(115deg,#0c3828,#176b45);
+  color:white;
+  margin-bottom:22px;
+  box-shadow:0 12px 28px rgba(12,56,40,.12);
+}
+.chat-welcome-icon{
+  width:49px;
+  height:49px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:rgba(255,255,255,.12);
+  color:#70e6a1;
+}
+.chat-welcome-icon svg{width:26px;height:26px}
+.chat-welcome strong{font-size:14px}
+.chat-welcome p{
+  margin:5px 0 0;
+  color:#d0e7d8;
+  font-size:11px;
+  line-height:1.9;
+}
+.support-status{
+  margin-right:auto;
+  align-self:flex-start;
+  white-space:nowrap;
+  font-size:10px;
+  background:rgba(255,255,255,.12);
+  padding:6px 10px;
+  border-radius:20px;
+}
+.chat-section-title{margin:0 0 12px}
+.chat-section-title h3{margin:0;font-size:17px}
+.chat-section-title p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.customer-orders{padding:17px}
+.customer-order-preview{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.order-preview-icon{
+  width:45px;
+  height:45px;
+  border-radius:13px;
+  background:#eaf7ef;
+  color:var(--g);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.order-preview-icon svg{width:24px;height:24px}
+.order-preview-content{display:flex;flex-direction:column;gap:5px}
+.order-preview-content strong{font-size:13px}
+.order-preview-content span{font-size:11px;color:var(--muted);line-height:1.8}
+.order-preview-empty{
+  padding:35px 12px 22px;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+}
+.order-preview-empty svg{
+  width:42px;
+  height:42px;
+  color:#80b895;
+  margin-bottom:12px;
+}
+.order-preview-empty strong{font-size:13px}
+.order-preview-empty p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:2;
+  max-width:300px;
+  margin:7px 0 0;
+}
+@media(max-width:420px){
+  .chat-welcome{padding:15px;gap:10px}
+  .support-status{font-size:9px;padding:5px 7px}
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
