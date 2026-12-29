@@ -174,7 +174,8 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  finally{btn.disabled=false;btn.textContent='ثبت سفارش';}
 });
 document.getElementById('trackingForm').addEventListener('submit',async e=>{
- e.preventDefault();const code=document.getElementById('trackingCode').value.trim();const box=document.getElementById('trackingResult');box.classList.remove('hidden');box.innerHTML='<div class="empty">در حال بررسی...</div>';
+ e.preventDefault();const code=document.getElementById('trackingCode').value.trim().toUpperCase();
+document.getElementById('trackingCode').value=code;const box=document.getElementById('trackingResult');box.classList.remove('hidden');box.innerHTML='<div class="empty">در حال بررسی...</div>';
  const {data,error}=await supabaseClient.rpc('track_order',{p_tracking_code:code});
  if(error||!data||data.success!==true){box.innerHTML='<div class="notice">سفارشی با این کد پیدا نشد یا دریافت وضعیت با خطا روبه‌رو شد.</div>';return;}
  const labels=['در حال آماده‌سازی','ارسال شده','تحویل داده شده'];const idx={preparing:0,shipped:1,delivered:2}[data.status];
