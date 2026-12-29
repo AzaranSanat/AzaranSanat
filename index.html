@@ -147,7 +147,8 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
 document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!cart.length){toast('سبد خرید خالی است.');showPage('cart');return;}
- const mobile=document.getElementById('mobile').value.trim();if(!/^09\d{9}$/.test(mobile)){toast('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.');return;}
+ const checkoutForm = e.currentTarget;
+  const mobile=document.getElementById('mobile').value.trim();if(!/^09\d{9}$/.test(mobile)){toast('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.');return;}
  const btn=document.getElementById('submitOrderBtn');btn.disabled=true;btn.textContent='در حال ثبت سفارش...';
  try{
   const secret=crypto.randomUUID()+crypto.randomUUID().replace(/-/g,'');
