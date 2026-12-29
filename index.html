@@ -174,12 +174,72 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  finally{btn.disabled=false;btn.textContent='ثبت سفارش';}
 });
 document.getElementById('trackingForm').addEventListener('submit',async e=>{
- e.preventDefault();const code=document.getElementById('trackingCode').value.trim().toUpperCase();
-document.getElementById('trackingCode').value=code;const box=document.getElementById('trackingResult');box.classList.remove('hidden');box.innerHTML='<div class="empty">در حال بررسی...</div>';
- const {data,error}=await supabaseClient.rpc('track_order',{p_tracking_code:code});
- if(error||!data||data.success!==true){box.innerHTML='<div class="notice">سفارشی با این کد پیدا نشد یا دریافت وضعیت با خطا روبه‌رو شد.</div>';return;}
- const labels=['در حال آماده‌سازی','ارسال شده','تحویل داده شده'];const idx={preparing:0,shipped:1,delivered:2}[data.status];
- box.innerHTML='<div class="steps">'+labels.map((x,i)=>`<div class="step ${i<idx?'done':i===idx?'current':''}">${x}</div>`).join('')+'</div><p class="desc">وضعیت فعلی: <strong style="color:var(--g)">'+labels[idx]+'</strong></p>';
+ e.preventDefault();
+
+ const code=document.getElementById('trackingCode').value.trim().toUpperCase();
+ document.getElementById('trackingCode').value=code;
+
+ const box=document.getElementById('trackingResult');
+ box.classList.remove('hidden');
+ box.innerHTML='<div class="empty">در حال بررسی سفارش...</div>';
+
+ try{
+  const {data,error}=await supabaseClient.rpc('track_order',{
+   p_tracking_code:code
+  });
+
+  if(error)throw error;
+
+  if(!data||data.success!==true){
+   box.innerHTML='<div class="notice">سفارشی با این کد پیدا نشد.</div>';
+   return;
+  }
+
+  const labels=[
+   'در حال آماده‌سازی',
+   'ارسال شده',
+   'تحویل داده شده'
+  ];
+
+  const idx={
+   preparing:0,
+   shipped:1,
+   delivered:2
+  }[data.status];
+
+  if(idx===undefined){
+   throw new Error('وضعیت سفارش نامعتبر است.');
+  }
+
+  box.innerHTML=`
+   <div class="notice">
+    <strong>کد سفارش:</strong>
+    <span dir="ltr">${escapeHTML(data.tracking_code)}</span>
+   </div>
+
+   <div class="steps">
+    ${labels.map((x,i)=>`
+     <div class="step ${i<=idx?'done':''} ${i===idx?'current':''}">
+      ${x}
+     </div>
+    `).join('')}
+   </div>
+
+   <p class="desc">
+    وضعیت فعلی:
+    <strong style="color:var(--g)">${labels[idx]}</strong>
+   </p>
+
+   <p class="desc">
+    تاریخ ثبت سفارش:
+    ${new Date(data.created_at).toLocaleString('fa-IR')}
+   </p>
+  `;
+
+ }catch(err){
+  console.error(err);
+  box.innerHTML='<div class="notice">دریافت وضعیت سفارش با خطا مواجه شد. دوباره تلاش کنید.</div>';
+ }
 });
 async function loadCustomerMessages(){
  const code=document.getElementById('chatTrackingCode').value.trim();const secret=document.getElementById('chatSecretInput').value.trim();
