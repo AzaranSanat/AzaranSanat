@@ -443,12 +443,23 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
     <span class="support-status">پشتیبانی</span>
   </div>
 
-  <div class="chat-section-title">
+<div class="chat-section-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
   <div>
     <h3>گفت‌وگو با پشتیبانی</h3>
     <p>پیام خود را برای کارشناسان آذران صنعت ارسال کنید.</p>
   </div>
-  <span class="support-status">پشتیبانی</span>
+
+  <button type="button" class="btn light"
+    onclick="deleteCustomerSupportConversation()"
+    title="حذف دوطرفه گفتگو"
+    style="color:#c62828;flex-shrink:0;padding:9px 12px">
+    <svg viewBox="0 0 24 24" width="19" height="19"
+      fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/>
+      <path d="M10 11v5m4-5v5"/>
+    </svg>
+  </button>
 </div>
 
 <div class="panel support-chat-panel">
