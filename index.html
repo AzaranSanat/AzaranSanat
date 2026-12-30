@@ -216,6 +216,85 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
   .chat-welcome{padding:15px;gap:10px}
   .support-status{font-size:9px;padding:5px 7px}
   }
+.support-chat-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  background:#fff;
+  border:1px solid #e5eee7;
+  border-radius:14px;
+}
+
+.chat-welcome-icon{
+  width:45px;
+  height:45px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:#e5f5eb;
+  color:#176b45;
+  border-radius:13px;
+}
+
+.chat-welcome-icon svg{
+  width:25px;
+  height:25px;
+}
+
+.support-chat-header strong,
+.support-chat-header span{
+  display:block;
+}
+
+.support-chat-header strong{
+  color:#176b45;
+  font-size:13px;
+}
+
+.support-chat-header span{
+  color:#7b8b81;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.support-status{
+  margin-right:auto;
+  padding:6px 10px;
+  border-radius:20px;
+  background:#e5f5eb;
+  color:#176b45;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.support-chat-input{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.support-chat-input input{
+  flex:1;
+  min-width:0;
+  border:1px solid #dce8df;
+  border-radius:12px;
+  padding:12px;
+  outline:none;
+  font-family:inherit;
+  font-size:12px;
+  background:#fff;
+}
+
+.support-chat-input input:focus{
+  border-color:#176b45;
+}
+
+.support-chat-input button{
+  flex-shrink:0;
+  border-radius:12px;
+  padding:0 17px;
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
