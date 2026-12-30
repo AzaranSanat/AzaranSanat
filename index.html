@@ -453,15 +453,7 @@ let lastOrder=null;
 let adminSession=false;
 const categoryNames={services:'خدمات',equipment:'تجهیزات',machinery:'ماشین‌آلات'};
 const pages=['home','catalog','cart','checkout','success','tracking','chat','adminLogin','admin'];
-function showPage(name){
-  if(name==='admin'&&!adminSession){name='adminLogin';}
-  pages.forEach(p=>{const el=document.getElementById(p+'Page');if(el)el.classList.toggle('active',p===name)});
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
-  window.scrollTo({top:0,behavior:'smooth'});
-    if(name==='cart')renderCart();
-  if(name==='chat')openSupportChat();
-  if(name==='admin'&&adminSession){showAdminTab('orders');loadAdminOrders();}
-function filterCategory(cat){
+
   document.getElementById('catalogTitle').textContent=categoryNames[cat];
   renderProducts(products.filter(p=>p.category===cat),'catalogProducts');
   showPage('catalog');
@@ -502,7 +494,39 @@ function updateCartCount(){document.getElementById('cartCount').textContent=fa(c
 function renderCart(){
  const box=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');
  if(!cart.length){box.innerHTML='<div class="empty"><strong>سبد خرید شما خالی است</strong><p>برای افزودن محصول، ابتدا از دسته‌بندی‌ها دیدن کنید.</p><button class="btn light" style="margin-top:12px" onclick="showPage(\'home\')">رفتن به فروشگاه</button></div>';sum.classList.add('hidden');return;}
- box.innerHTML=cart.map(p=>`<div class="cart-row"><div class="cart-thumb"><svg viewBox="0 0 24 24" width="27" fill="none" stroke="currentColor"><path d="M3 17h18M6 17V8h12v9M9 8V5h6v3"/></svg></div><div><h3>${escapeHTML(p.title)}</h3><small>${p.price_type==='inquiry'||p.price==null?'استعلام قیمت':formatMoney(p.price)+' تومان'}</small><div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${fa(p.qty)}</span><button onclick="changeQty('${p.id}',1)">+</button></div><button class="remove" onclick="removeCart('${p.id}')">حذف محصول</button></div><strong class="price">${p.price?formatMoney(p.price*p.qty)+' تومان':'—'}</strong></div>`).join('');
+ box.innerHTML=cart.map(p=>`<div class="cart-row"><div class="cart-thumb"><svg viewBox="0 0 24 24" width="27" fill=
+function showPage(name){
+  if(name==='admin'&&!adminSession){name='adminLogin';}
+
+  pages.forEach(p=>{
+    const el=document.getElementById(p+'Page');
+    if(el)el.classList.toggle('active',p===name);
+  });
+
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    b.classList.remove('active');
+  });
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  if(name==='cart')renderCart();
+  if(name==='chat')openSupportChat();
+
+  if(name==='admin'&&adminSession){
+    showAdminTab('orders');
+    loadAdminOrders();
+  }
+}
+
+function filterCategory(cat){
+  document.getElementById('catalogTitle').textContent=categoryNames[cat];
+  renderProducts(products.filter(p=>p.category===cat),'catalogProducts');
+  showPage('catalog');
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    b.classList.toggle('active',b.dataset.nav===cat);
+  });
+}
+"none" stroke="currentColor"><path d="M3 17h18M6 17V8h12v9M9 8V5h6v3"/></svg></div><div><h3>${escapeHTML(p.title)}</h3><small>${p.price_type==='inquiry'||p.price==null?'استعلام قیمت':formatMoney(p.price)+' تومان'}</small><div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${fa(p.qty)}</span><button onclick="changeQty('${p.id}',1)">+</button></div><button class="remove" onclick="removeCart('${p.id}')">حذف محصول</button></div><strong class="price">${p.price?formatMoney(p.price*p.qty)+' تومان':'—'}</strong></div>`).join('');
  const total=cart.reduce((s,p)=>s+(Number(p.price)||0)*p.qty,0);document.getElementById('cartTotal').textContent=formatMoney(total)+' تومان';sum.classList.remove('hidden');
 }
 function changeQty(id,d){const p=cart.find(x=>x.id===id);if(!p)return;p.qty+=d;if(p.qty<1)removeCart(id);else{updateCartCount();renderCart();}}
