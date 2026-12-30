@@ -511,7 +511,124 @@ function formatMoney(n){return Number(n).toLocaleString('fa-IR');}
 function fa(n){return Number(n).toLocaleString('fa-IR');}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
-document.getElementById('checkoutForm').addEventListener('submit',async e=>{
+
+let supportToken = localStorage.getItem('azaran_support_token');
+let supportPolling = null;
+let supportOpening = false;
+
+function createSupportToken(){
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function openSupportChat(){
+  if(supportOpening)return;
+  supportOpening=true;
+
+  const box=document.getElementById('chatMessages');
+  if(!box){supportOpening=false;return;}
+
+  box.innerHTML='<div class="empty">در حال اتصال به پشتیبانی...</div>';
+
+  try{
+    if(!supportToken){
+      supportToken=createSupportToken();
+      localStorage.setItem('azaran_support_token',supportToken);
+    }
+
+    const {data,error}=await supabaseClient.rpc(
+      'create_support_conversation',
+      {p_access_token:supportToken}
+    );
+
+    if(error||!data?.success)throw error||new Error('Connection failed');
+
+    await loadSupportMessages();
+
+    if(supportPolling)clearInterval(supportPolling);
+
+    supportPolling=setInterval(()=>{
+      if(document.getElementById('chatPage')?.classList.contains('active')){
+        loadSupportMessages();
+      }
+    },6000);
+
+  }catch(err){
+    console.error(err);
+    box.innerHTML='<div class="notice">اتصال به پشتیبانی انجام نشد.</div>';
+  }finally{
+    supportOpening=false;
+  }
+}
+
+async function loadSupportMessages(){
+  if(!supportToken)return;
+
+  const box=document.getElementById('chatMessages');
+
+  const {data,error}=await supabaseClient.rpc(
+    'get_support_messages',
+    {p_access_token:supportToken}
+  );
+
+  if(error||!data?.success){
+    box.innerHTML='<div class="notice">دریافت پیام‌ها انجام نشد.</div>';
+    return;
+  }
+
+  const messages=data.messages||[];
+
+  box.innerHTML=messages.length
+    ?messages.map(m=>`
+      <div class="support-message ${m.sender==='customer'?'sent':'received'}">
+        <strong>${m.sender==='customer'?'شما':'پشتیبانی آذران صنعت'}</strong>
+        <div>${escapeHTML(m.message)}</div>
+        <small>${new Date(m.created_at).toLocaleString('fa-IR')}</small>
+      </div>
+    `).join('')
+    :'<div class="empty" style="border:0;background:transparent">هنوز پیامی ارسال نشده است.</div>';
+
+  box.scrollTop=box.scrollHeight;
+}
+
+document.getElementById('chatForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const input=document.getElementById('chatInput');
+  const message=input.value.trim();
+
+  if(!message)return;
+  if(!supportToken){
+    toast('ابتدا صفحه چت را دوباره باز کنید.');
+    return;
+  }
+
+  const button=e.currentTarget.querySelector('button[type="submit"]');
+  button.disabled=true;
+
+  try{
+    const {data,error}=await supabaseClient.rpc(
+      'send_support_message',
+      {
+        p_access_token:supportToken,
+        p_message:message
+      }
+    );
+
+    if(error||!data?.success)throw error||new Error('Send failed');
+
+    input.value='';
+    await loadSupportMessages();
+
+  }catch(err){
+    console.error(err);
+    toast('ارسال پیام انجام نشد. دوباره تلاش کنید.');
+  }finally{
+    button.disabled=false;
+  }
+});
+
+  document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!cart.length){toast('سبد خرید خالی است.');showPage('cart');return;}
  const checkoutForm = e.currentTarget;
   const mobile=document.getElementById('mobile').value.trim();if(!/^09\d{9}$/.test(mobile)){toast('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.');return;}
