@@ -533,8 +533,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
   document.getElementById('orderCode').textContent=data.tracking_code;
   document.getElementById('chatSecretCode').textContent=data.chat_secret;
   document.getElementById('trackingCode').value=data.tracking_code;
-  document.getElementById('chatTrackingCode').value=data.tracking_code;
-  document.getElementById('chatSecretInput').value=data.chat_secret;
+  
   cart=[];updateCartCount();checkoutForm.reset();showPage('success');
  }catch(err){console.error(err);toast('ثبت سفارش انجام نشد: '+(err.message||'خطای نامشخص'));}
  finally{btn.disabled=false;btn.textContent='ثبت سفارش';}
