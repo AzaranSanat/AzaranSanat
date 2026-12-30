@@ -454,11 +454,7 @@ let adminSession=false;
 const categoryNames={services:'خدمات',equipment:'تجهیزات',machinery:'ماشین‌آلات'};
 const pages=['home','catalog','cart','checkout','success','tracking','chat','adminLogin','admin'];
 
-  document.getElementById('catalogTitle').textContent=categoryNames[cat];
-  renderProducts(products.filter(p=>p.category===cat),'catalogProducts');
-  showPage('catalog');
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.nav===cat));
-}
+  
 function renderProducts(items,target){
   const box=document.getElementById(target);
   if(!items.length){box.innerHTML='<div class="empty"><strong>هنوز محصولی در این بخش ثبت نشده است</strong><p>محصولات واقعی پس از ثبت در پنل مدیریت اینجا نمایش داده می‌شوند.</p></div>';return;}
