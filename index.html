@@ -347,16 +347,70 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
 <div class="field"><label for="province">استان *</label><input id="province" required placeholder="استان"></div><div class="field"><label for="city">شهر *</label><input id="city" required placeholder="شهر"></div>
 <div class="field full"><label for="address">آدرس محل تحویل *</label><textarea id="address" required placeholder="آدرس دقیق محل تحویل"></textarea></div><div class="field full"><label for="notes">توضیحات (اختیاری)</label><textarea id="notes" placeholder="توضیحات تکمیلی درباره سفارش"></textarea></div>
 <div class="field full"><div class="notice">پس از ثبت، سفارش در پنل مدیریت ذخیره می‌شود. برای گفت‌وگوی اختصاصی، کد محرمانه‌ای دریافت می‌کنید؛ آن را نگه دارید.</div><button class="btn primary" id="submitOrderBtn" type="submit">ثبت سفارش</button></div></form></div></section>
-<section id="successPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">صفحه اصلی</button><h2>نتیجه ثبت سفارش</h2></div><div class="panel" style="text-align:center"><div style="width:58px;height:58px;border-radius:50%;background:#e8f7ed;color:#16834f;display:grid;place-items:center;margin:4px auto 13px"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div><h2 style="font-size:19px;margin:0">اطلاعات سفارش ثبت شد</h2><p class="desc">سفارش شما با موفقیت در سامانه ذخیره شد.</p><p style="font-size:13px">کد پیگیری: <strong id="orderCode" dir="ltr"></strong></p><button type="button" class="copy-code" onclick="copyCode('orderCode')">
-  <span class="copy-code-info">
-    <small>کد پیگیری سفارش · برای کپی لمس کنید</small>
-    <strong id="orderCode" dir="ltr"></strong>
-  </span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="8" y="8" width="13" height="13" rx="2"/>
-    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
-  </svg>
-</button>
+<section id="successPage" class="page">
+
+ <div class="back-row">
+  <button class="btn light" onclick="showPage('home')">
+   صفحه اصلی
+  </button>
+  <h2>نتیجه ثبت سفارش</h2>
+ </div>
+
+ <div class="panel" style="text-align:center">
+
+  <div style="width:58px;height:58px;border-radius:50%;background:#e8f7ed;color:#16834f;display:grid;place-items:center;margin:4px auto 13px">
+   <svg width="29" height="29" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2">
+    <path d="m5 12 4 4L19 6"/>
+   </svg>
+  </div>
+
+  <h2 style="font-size:19px;margin:0">
+   اطلاعات سفارش ثبت شد
+  </h2>
+
+  <p class="desc">
+   سفارش شما با موفقیت در سامانه ذخیره شد.
+  </p>
+
+  <div style="margin:18px 0">
+   <small style="display:block;color:var(--muted);margin-bottom:8px">
+    کد پیگیری سفارش
+   </small>
+
+   <button type="button" class="copy-code"
+    onclick="copyCode('orderCode')">
+
+    <span class="copy-code-info">
+     <strong id="orderCode" dir="ltr"></strong>
+     <small>برای کپی کد پیگیری لمس کنید</small>
+    </span>
+
+    <svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8"
+     stroke-linecap="round" stroke-linejoin="round">
+     <rect x="8" y="8" width="13" height="13" rx="2"/>
+     <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+    </svg>
+
+   </button>
+  </div>
+
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+
+   <button class="btn primary" onclick="showPage('tracking')">
+    پیگیری سفارش
+   </button>
+
+   <button class="btn light" onclick="showPage('chat')">
+    گفتگو با فروشنده
+   </button>
+
+  </div>
+
+ </div>
+
+</section>
 
 <span id="orderCode" class="hidden"></span>
 <span id="chatSecretCode" class="hidden"></span>
