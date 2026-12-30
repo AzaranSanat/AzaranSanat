@@ -867,7 +867,39 @@ async function openSupportChat(){
     supportOpening=false;
   }
 }
+async function deleteCustomerSupportConversation(){
+ if(!supportToken)return;
 
+ const ok=confirm('این گفتگو و تمام پیام‌های آن برای هر دو طرف به‌طور دائمی حذف شود؟');
+ if(!ok)return;
+
+ try{
+  const {data,error}=await supabaseClient.rpc(
+   'customer_delete_support_conversation',
+   {p_access_token:supportToken}
+  );
+
+  if(error)throw error;
+  if(!data?.success)throw new Error('حذف گفتگو انجام نشد.');
+
+  if(supportPolling){
+   clearInterval(supportPolling);
+   supportPolling=null;
+  }
+
+  supportToken=null;
+  localStorage.removeItem('azaran_support_token');
+
+  document.getElementById('chatMessages').innerHTML=
+   '<div class="empty">گفتگو حذف شد. برای شروع گفت‌وگوی جدید، صفحه را دوباره باز کنید.</div>';
+
+  toast('گفتگو و پیام‌های آن برای هر دو طرف حذف شد.');
+
+ }catch(err){
+  console.error(err);
+  toast('حذف گفتگو انجام نشد: '+err.message);
+ }
+}
 async function loadSupportMessages(){
   if(!supportToken)return;
 
