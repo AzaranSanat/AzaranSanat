@@ -458,9 +458,9 @@ function showPage(name){
   pages.forEach(p=>{const el=document.getElementById(p+'Page');if(el)el.classList.toggle('active',p===name)});
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
   window.scrollTo({top:0,behavior:'smooth'});
-  if(name==='cart')renderCart();
+    if(name==='cart')renderCart();
+  if(name==='chat')openSupportChat();
   if(name==='admin'&&adminSession){showAdminTab('orders');loadAdminOrders();}
-}
 function filterCategory(cat){
   document.getElementById('catalogTitle').textContent=categoryNames[cat];
   renderProducts(products.filter(p=>p.category===cat),'catalogProducts');
