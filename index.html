@@ -949,12 +949,177 @@ document.getElementById('trackingForm').addEventListener('submit',async e=>{
  }
 });
 
+let adminSupportPolling = null;
+let adminSupportSelectedId = null;
+let adminSupportListBusy = false;
+let adminSupportMessagesBusy = false;
+
 function showAdminTab(tab){
  document.getElementById('adminOrdersTab').classList.toggle('hidden',tab!=='orders');
  document.getElementById('adminProductsTab').classList.toggle('hidden',tab!=='products');
- if(tab==='products')loadAdminProducts();else loadAdminOrders();
+ document.getElementById('adminSupportTab').classList.toggle('hidden',tab!=='support');
+
+ if(adminSupportPolling){
+  clearInterval(adminSupportPolling);
+  adminSupportPolling=null;
+ }
+
+ if(tab==='products'){
+  loadAdminProducts();
+ }else if(tab==='support'){
+  loadAdminSupportConversations();
+
+  adminSupportPolling=setInterval(()=>{
+   if(!adminSession ||
+      document.getElementById('adminSupportTab').classList.contains('hidden'))return;
+
+   loadAdminSupportConversations();
+   if(adminSupportSelectedId)loadAdminSupportMessages(true);
+  },6000);
+ }else{
+  loadAdminOrders();
+ }
 }
-async function loadAdminOrders(){
+async function loadAdminSupportConversations(){
+ if(!adminSession || adminSupportListBusy)return;
+
+ adminSupportListBusy=true;
+ const box=document.getElementById('adminSupportList');
+
+ try{
+  const {data,error}=await supabaseClient.rpc('admin_support_conversations');
+
+  if(error)throw error;
+  if(!data?.success)throw new Error('دسترسی مدیر تأیید نشد.');
+
+  const conversations=data.conversations||[];
+
+  if(!conversations.length){
+   box.innerHTML='<div class="empty">هنوز گفت‌وگویی وجود ندارد.</div>';
+   return;
+  }
+
+  box.innerHTML=conversations.map((c,index)=>`
+   <button type="button"
+    onclick="openAdminSupportConversation('${c.id}')"
+    style="width:100%;text-align:right;background:${c.id===adminSupportSelectedId?'#eaf7ef':'white'};border:1px solid var(--line);border-radius:12px;padding:13px;margin:6px 0;color:var(--ink)">
+    <strong style="display:block;color:var(--g)">
+     گفت‌وگوی مشتری ${fa(index+1)}
+    </strong>
+    <span style="display:block;font-size:12px;margin-top:7px;overflow-wrap:anywhere">
+     ${escapeHTML(c.last_message||'هنوز پیامی ارسال نشده است.')}
+    </span>
+    <small style="display:block;color:var(--muted);margin-top:7px">
+     آخرین فعالیت: ${new Date(c.updated_at).toLocaleString('fa-IR')}
+    </small>
+   </button>
+  `).join('');
+
+ }catch(err){
+  console.error(err);
+  box.innerHTML='<div class="notice">دریافت گفت‌وگوها انجام نشد: '+escapeHTML(err.message)+'</div>';
+ }finally{
+  adminSupportListBusy=false;
+ }
+}
+
+async function openAdminSupportConversation(id){
+ if(!adminSession)return;
+
+ adminSupportSelectedId=id;
+ document.getElementById('adminSupportChat').classList.remove('hidden');
+ document.getElementById('adminSupportConversationInfo').textContent='شناسه گفت‌وگو: '+id;
+
+ await loadAdminSupportConversations();
+ await loadAdminSupportMessages();
+}
+
+function closeAdminSupportChat(){
+ adminSupportSelectedId=null;
+ document.getElementById('adminSupportChat').classList.add('hidden');
+ document.getElementById('adminSupportInput').value='';
+}
+
+async function loadAdminSupportMessages(silent=false){
+ if(!adminSession || !adminSupportSelectedId || adminSupportMessagesBusy)return;
+
+ adminSupportMessagesBusy=true;
+ const box=document.getElementById('adminSupportMessages');
+ const id=adminSupportSelectedId;
+
+ if(!silent)box.innerHTML='<div class="empty">در حال دریافت پیام‌ها...</div>';
+
+ try{
+  const {data,error}=await supabaseClient.rpc(
+   'admin_get_support_messages',
+   {p_conversation_id:id}
+  );
+
+  if(error)throw error;
+  if(!data?.success)throw new Error('دسترسی به پیام‌ها تأیید نشد.');
+  if(id!==adminSupportSelectedId)return;
+
+  const messages=data.messages||[];
+
+  box.innerHTML=messages.length?messages.map(m=>`
+   <div class="bubble ${m.sender==='customer'?'customer':'seller'}">
+    <strong>${m.sender==='customer'?'مشتری':'آذران صنعت'}</strong>
+    <div>${escapeHTML(m.message)}</div>
+    <small>${new Date(m.created_at).toLocaleString('fa-IR')}</small>
+   </div>
+  `).join(''):'<div class="empty">هنوز پیامی ارسال نشده است.</div>';
+
+  box.scrollTop=box.scrollHeight;
+
+ }catch(err){
+  console.error(err);
+  if(!silent)box.innerHTML='<div class="notice">دریافت پیام‌ها انجام نشد.</div>';
+ }finally{
+  adminSupportMessagesBusy=false;
+ }
+}
+
+document.getElementById('adminSupportForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ if(!adminSession || !adminSupportSelectedId)return;
+
+ const input=document.getElementById('adminSupportInput');
+ const button=document.getElementById('adminSupportSendBtn');
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ button.disabled=true;
+ button.textContent='در حال ارسال...';
+
+ try{
+  const {data,error}=await supabaseClient.rpc(
+   'admin_send_support_message',
+   {
+    p_conversation_id:adminSupportSelectedId,
+    p_message:message
+   }
+  );
+
+  if(error)throw error;
+  if(!data?.success)throw new Error('ارسال پیام تأیید نشد.');
+
+  input.value='';
+  await loadAdminSupportMessages();
+  await loadAdminSupportConversations();
+
+  toast('پاسخ با موفقیت ارسال شد.');
+
+ }catch(err){
+  console.error(err);
+  toast('ارسال پاسخ انجام نشد: '+err.message);
+ }finally{
+  button.disabled=false;
+  button.textContent='ارسال';
+ }
+});
+    async function loadAdminOrders(){
  if(!adminSession)return;const box=document.getElementById('adminOrdersList');box.innerHTML='<div class="empty">در حال دریافت سفارش‌ها...</div>';
  const {data,error}=await supabaseClient.from('orders').select('id,tracking_code,customer_name,customer_phone,province,city,delivery_address,notes,status,total_amount,has_inquiry_item,created_at').order('created_at',{ascending:false});
  if(error){box.innerHTML='<div class="empty"><strong>دریافت سفارش‌ها انجام نشد</strong><p dir="ltr">'+escapeHTML(error.message+' | '+(error.code||''))+'</p></div>';return;}
