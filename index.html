@@ -205,7 +205,15 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
 </button>
 
 <span id="orderCode" class="hidden"></span>
-<span id="chatSecretCode" class="hidden"></span><div class="notice">کد محرمانه را نگه دارید. برای مشاهده پیام‌ها یا پاسخ‌دادن، هم کد پیگیری و هم کد محرمانه لازم است.</div><button class="btn primary" onclick="showPage('tracking')">پیگیری سفارش</button> <button class="btn light" onclick="showPage('chat')">گفت‌وگو با فروشنده</button></div></section>
+<span id="chatSecretCode" class="hidden"></span>
+
+<div class="notice">
+  سفارش شما ثبت شده است. برای مشاهده سفارش‌ها و گفتگو با فروشنده، وارد بخش چت با فروشنده شوید.
+</div>
+
+<button class="btn primary" onclick="showPage('tracking')">پیگیری سفارش</button>
+<button class="btn light" onclick="showPage('chat')">گفتگو با فروشنده</button>
+</div></section>
 <section id="trackingPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← بازگشت</button><h2>پیگیری سفارش</h2></div><div class="panel"><p class="desc" style="margin:0 0 15px">شناسه سفارش خود را وارد کنید.</p><form id="trackingForm" style="display:flex;gap:9px;flex-wrap:wrap"><input id="trackingCode" required placeholder="شناسه سفارش" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:11px"><button class="btn primary">بررسی وضعیت</button></form><div id="trackingResult" class="hidden"></div></div></section>
 <section id="chatPage" class="page">
   <div class="back-row">
