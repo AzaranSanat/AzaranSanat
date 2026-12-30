@@ -276,16 +276,11 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
 
   <!-- عناصر فعلی برای سازگاری با کد JavaScript حفظ شده‌اند -->
   <div class="hidden">
-    <form id="chatAccessForm">
-      <input id="chatTrackingCode">
-      <input id="chatSecretInput">
-      <button type="submit">ورود</button>
-    </form>
-    <div id="chatMessages"></div>
-    <form id="chatForm">
-      <input id="chatInput">
-      <button type="submit">ارسال</button>
-    </form>
+  <form id="chatAccessForm">
+    <input id="chatTrackingCode">
+    <input id="chatSecretInput">
+    <button type="submit">ورود</button>
+  </form>
   </div>
 </section>
 <section id="adminLoginPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← صفحه اصلی</button><h2>ورود مدیریت</h2></div><div class="panel" style="max-width:480px;margin:auto"><h3 style="margin-top:0">ورود صاحب فروشگاه</h3><p class="desc">این بخش فقط برای حساب مدیریتی است که از قبل در Supabase تعریف می‌شود. ثبت‌نام عمومی مدیر وجود ندارد.</p><form id="adminLoginForm" class="form-grid" style="grid-template-columns:1fr"><div class="field"><label for="adminEmail">ایمیل مدیر</label><input id="adminEmail" type="email" required autocomplete="username" placeholder="ایمیل حساب مدیر"></div><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" required autocomplete="current-password" placeholder="رمز عبور"></div><div class="notice">ورود با حساب اختصاصی مدیر انجام می‌شود و دسترسی فقط پس از تأیید شناسه حساب در فهرست مدیران فعال خواهد شد.</div><button class="btn primary" type="submit">ورود به پنل</button></form></div></section>
