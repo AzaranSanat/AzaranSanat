@@ -1173,6 +1173,33 @@ document.getElementById('adminSupportForm').addEventListener('submit',async e=>{
   button.textContent='ارسال';
  }
 });
+ async function copyCode(elementId){
+ const element=document.getElementById(elementId);
+ if(!element)return;
+
+ const code=element.textContent.trim();
+ if(!code){
+  toast('کد پیگیری پیدا نشد.');
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(code);
+  toast('کد پیگیری کپی شد.');
+ }catch(err){
+  const textarea=document.createElement('textarea');
+  textarea.value=code;
+  textarea.style.position='fixed';
+  textarea.style.opacity='0';
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  const copied=document.execCommand('copy');
+  textarea.remove();
+
+  toast(copied?'کد پیگیری کپی شد.':'کپی انجام نشد.');
+ }
+ }  
     async function loadAdminOrders(){
  if(!adminSession)return;const box=document.getElementById('adminOrdersList');box.innerHTML='<div class="empty">در حال دریافت سفارش‌ها...</div>';
  const {data,error}=await supabaseClient.from('orders').select('id,tracking_code,customer_name,customer_phone,province,city,delivery_address,notes,status,total_amount,has_inquiry_item,created_at').order('created_at',{ascending:false});
