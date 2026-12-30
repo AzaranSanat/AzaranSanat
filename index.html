@@ -591,7 +591,8 @@ async function loadSupportMessages(){
   box.scrollTop=box.scrollHeight;
 }
 
-document.getElementById('chatForm').addEventListener('submit',async e=>{
+const supportChatForm=document.getElementById('chatForm');
+if(supportChatForm) supportChatForm.addEventListener('submit',async e=>{
   e.preventDefault();
 
   const input=document.getElementById('chatInput');
