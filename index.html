@@ -495,8 +495,11 @@ function renderCart(){
  const box=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');
  if(!cart.length){box.innerHTML='<div class="empty"><strong>سبد خرید شما خالی است</strong><p>برای افزودن محصول، ابتدا از دسته‌بندی‌ها دیدن کنید.</p><button class="btn light" style="margin-top:12px" onclick="showPage(\'home\')">رفتن به فروشگاه</button></div>';sum.classList.add('hidden');return;}
  box.innerHTML=cart.map(p=>`<div class="cart-row"><div class="cart-thumb"><svg viewBox="0 0 24 24" width="27" fill=
+
 function showPage(name){
-  if(name==='admin'&&!adminSession){name='adminLogin';}
+  if(name==='admin'&&!adminSession){
+    name='adminLogin';
+  }
 
   pages.forEach(p=>{
     const el=document.getElementById(p+'Page');
@@ -519,6 +522,15 @@ function showPage(name){
 }
 
 function filterCategory(cat){
+  document.getElementById('catalogTitle').textContent=categoryNames[cat];
+  renderProducts(products.filter(p=>p.category===cat),'catalogProducts');
+  showPage('catalog');
+
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    b.classList.toggle('active',b.dataset.nav===cat);
+  });
+}
+
   document.getElementById('catalogTitle').textContent=categoryNames[cat];
   renderProducts(products.filter(p=>p.category===cat),'catalogProducts');
   showPage('catalog');
