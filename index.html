@@ -2171,6 +2171,76 @@ select:focus-visible{
   }
 }
 
+/* FIX CATEGORY TEXT VISIBILITY */
+
+.category{
+  color:#fff !important;
+  background-color:#075b36 !important;
+}
+
+.category > span:last-child{
+  position:relative;
+  z-index:3;
+  background:transparent !important;
+  color:#fff !important;
+}
+
+.category strong{
+  color:#fff !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.65) !important;
+}
+
+.category small{
+  color:#e4f6e9 !important;
+  text-shadow:0 1px 5px rgba(0,0,0,.7) !important;
+  opacity:1 !important;
+}
+
+/* حذف پنل سفید اضافه */
+
+.category:after{
+  content:"مشاهده ←" !important;
+  position:absolute !important;
+  z-index:4 !important;
+  left:12px !important;
+  right:auto !important;
+  bottom:12px !important;
+  top:auto !important;
+  width:auto !important;
+  height:auto !important;
+  padding:7px 12px !important;
+  border-radius:30px !important;
+  background:#fff !important;
+  color:#075b36 !important;
+  font-size:10px !important;
+  font-weight:900 !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.2) !important;
+}
+
+/* جلوگیری از پس‌زمینه سفید روی محتوای کارت */
+
+.category,
+.category *{
+  -webkit-tap-highlight-color:transparent;
+}
+
+.category .cat-icon{
+  position:relative;
+  z-index:3;
+  color:#fff !important;
+  background:rgba(5,104,57,.9) !important;
+}
+
+.category:before{
+  z-index:0 !important;
+  pointer-events:none;
+}
+
+.category > span{
+  position:relative;
+  z-index:3;
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
