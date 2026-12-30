@@ -432,7 +432,153 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
   
 </section>
 <section id="adminLoginPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">← صفحه اصلی</button><h2>ورود مدیریت</h2></div><div class="panel" style="max-width:480px;margin:auto"><h3 style="margin-top:0">ورود صاحب فروشگاه</h3><p class="desc">این بخش فقط برای حساب مدیریتی است که از قبل در Supabase تعریف می‌شود. ثبت‌نام عمومی مدیر وجود ندارد.</p><form id="adminLoginForm" class="form-grid" style="grid-template-columns:1fr"><div class="field"><label for="adminEmail">ایمیل مدیر</label><input id="adminEmail" type="email" required autocomplete="username" placeholder="ایمیل حساب مدیر"></div><div class="field"><label for="adminPassword">رمز عبور</label><input id="adminPassword" type="password" required autocomplete="current-password" placeholder="رمز عبور"></div><div class="notice">ورود با حساب اختصاصی مدیر انجام می‌شود و دسترسی فقط پس از تأیید شناسه حساب در فهرست مدیران فعال خواهد شد.</div><button class="btn primary" type="submit">ورود به پنل</button></form></div></section>
-<section id="adminPage" class="page"><div class="back-row"><button class="btn light" onclick="showPage('home')">مشاهده فروشگاه</button><h2>پنل مدیریت</h2></div><div class="panel"><h3 style="margin-top:0">داشبورد مدیریت</h3><div class="admin-actions"><button class="btn primary" onclick="showAdminTab('orders')">مدیریت سفارش‌ها</button><button class="btn light" onclick="showAdminTab('products')">مدیریت محصولات</button></div></div><div id="adminOrdersTab" class="panel" style="margin-top:16px"><div class="section-head"><div><h3 style="margin:0">سفارش‌های ثبت‌شده</h3><p class="desc">مشاهده سفارش‌ها، تغییر وضعیت و گفت‌وگو با مشتری</p></div><button class="btn light" onclick="loadAdminOrders()">بروزرسانی</button></div><div id="adminOrdersList"><div class="empty">در حال دریافت سفارش‌ها...</div></div></div><div id="adminProductsTab" class="hidden"><div class="panel"><h3 style="margin-top:0">ثبت و مدیریت محصولات</h3><p class="desc">محصولات پس از ذخیره در فروشگاه نمایش داده می‌شوند.</p><form id="productAdminForm" class="form-grid" style="margin-top:18px"><input type="hidden" id="editProductId"><div class="field full"><label for="pTitle">عنوان محصول *</label><input id="pTitle" required maxlength="140" placeholder="مثلاً دستگاه ..."></div><div class="field"><label for="pCategory">دسته‌بندی *</label><select id="pCategory" required><option value="services">خدمات</option><option value="equipment">تجهیزات</option><option value="machinery">ماشین‌آلات</option></select></div><div class="field"><label for="pPriceType">نوع قیمت *</label><select id="pPriceType"><option value="fixed">قیمت مشخص</option><option value="inquiry">استعلام قیمت</option></select></div><div class="field" id="priceField"><label for="pPrice">قیمت (تومان)</label><input id="pPrice" type="number" min="0" step="1" required placeholder="مثلاً 25000000"></div><div class="field"><label for="pImage">تصویر محصول</label><input id="pImage" type="file" accept="image/*"></div><div class="field full"><label for="pImageUrl">آدرس تصویر (اختیاری)</label><input id="pImageUrl" type="url" placeholder="https://..."></div><div class="field full"><label for="pDescription">توضیحات</label><textarea id="pDescription" placeholder="توضیحات محصول"></textarea></div><div class="field full"><label for="pSpecs">مشخصات فنی (هر مورد در یک خط، به شکل: عنوان: مقدار)</label><textarea id="pSpecs" placeholder="توان: ...&#10;ظرفیت: ...&#10;ابعاد: ..."></textarea></div><div class="field full" style="display:flex;gap:9px;flex-direction:row;flex-wrap:wrap"><button class="btn primary" id="saveProductBtn" type="submit">ذخیره محصول</button><button class="btn light hidden" id="cancelEditBtn" type="button" onclick="resetProductForm()">لغو ویرایش</button></div></form><div class="notice">فقط حساب مدیر تأییدشده امکان ثبت، ویرایش و حذف محصول را دارد. تصاویر در فضای product-images ذخیره می‌شوند.</div></div><div class="panel" style="margin-top:16px"><div class="section-head"><div><h3 style="margin:0">محصولات ثبت‌شده</h3><p class="desc">مدیریت و ویرایش محصولات فروشگاه</p></div><button class="btn light" onclick="loadAdminProducts()">بروزرسانی</button></div><div id="adminProductsList"><div class="empty">در حال دریافت فهرست محصولات...</div></div></div></div><div style="margin-top:15px"><button class="btn light" onclick="logoutAdmin()">خروج از پنل</button></div></section>
+
+<section id="adminPage" class="page">
+  <div class="back-row">
+    <button class="btn light" onclick="showPage('home')">مشاهده فروشگاه</button>
+    <h2>پنل مدیریت</h2>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-top:0">داشبورد مدیریت</h3>
+    <div class="admin-actions">
+      <button class="btn primary" onclick="showAdminTab('orders')">مدیریت سفارش‌ها</button>
+      <button class="btn light" onclick="showAdminTab('products')">مدیریت محصولات</button>
+      <button class="btn light" onclick="showAdminTab('support')">پیام‌های پشتیبانی</button>
+    </div>
+  </div>
+
+  <div id="adminOrdersTab" class="panel" style="margin-top:16px">
+    <div class="section-head">
+      <div>
+        <h3 style="margin:0">سفارش‌های ثبت‌شده</h3>
+        <p class="desc">مشاهده سفارش‌ها، تغییر وضعیت و گفت‌وگو با مشتری</p>
+      </div>
+      <button class="btn light" onclick="loadAdminOrders()">بروزرسانی</button>
+    </div>
+    <div id="adminOrdersList">
+      <div class="empty">در حال دریافت سفارش‌ها...</div>
+    </div>
+  </div>
+
+  <div id="adminSupportTab" class="hidden">
+    <div class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <div>
+          <h3 style="margin:0">گفت‌وگوهای پشتیبانی</h3>
+          <p class="desc">پیام‌های مستقیم مشتریان آذران صنعت</p>
+        </div>
+        <button class="btn light" onclick="loadAdminSupportConversations()">بروزرسانی</button>
+      </div>
+      <div id="adminSupportList">
+        <div class="empty">در حال دریافت گفت‌وگوها...</div>
+      </div>
+    </div>
+
+    <div id="adminSupportChat" class="panel hidden" style="margin-top:16px">
+      <div class="section-head">
+        <div>
+          <h3 style="margin:0">گفت‌وگوی مشتری</h3>
+          <p class="desc" id="adminSupportConversationInfo">پشتیبانی آذران صنعت</p>
+        </div>
+        <button class="btn light" onclick="closeAdminSupportChat()">بازگشت</button>
+      </div>
+
+      <div id="adminSupportMessages" class="chat-box">
+        <div class="empty">پیامی وجود ندارد.</div>
+      </div>
+
+      <form id="adminSupportForm" style="display:flex;gap:8px">
+        <input id="adminSupportInput" maxlength="2000" required
+          placeholder="پاسخ خود را بنویسید..."
+          style="min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:11px">
+        <button class="btn primary" id="adminSupportSendBtn" type="submit">ارسال</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminProductsTab" class="hidden">
+    <div class="panel">
+      <h3 style="margin-top:0">ثبت و مدیریت محصولات</h3>
+      <p class="desc">محصولات پس از ذخیره در فروشگاه نمایش داده می‌شوند.</p>
+
+      <form id="productAdminForm" class="form-grid" style="margin-top:18px">
+        <input type="hidden" id="editProductId">
+
+        <div class="field full">
+          <label for="pTitle">عنوان محصول *</label>
+          <input id="pTitle" required maxlength="140" placeholder="مثلاً دستگاه ...">
+        </div>
+
+        <div class="field">
+          <label for="pCategory">دسته‌بندی *</label>
+          <select id="pCategory" required>
+            <option value="services">خدمات</option>
+            <option value="equipment">تجهیزات</option>
+            <option value="machinery">ماشین‌آلات</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pPriceType">نوع قیمت *</label>
+          <select id="pPriceType">
+            <option value="fixed">قیمت مشخص</option>
+            <option value="inquiry">استعلام قیمت</option>
+          </select>
+        </div>
+
+        <div class="field" id="priceField">
+          <label for="pPrice">قیمت (تومان)</label>
+          <input id="pPrice" type="number" min="0" step="1" required placeholder="مثلاً 25000000">
+        </div>
+
+        <div class="field">
+          <label for="pImage">تصویر محصول</label>
+          <input id="pImage" type="file" accept="image/*">
+        </div>
+
+        <div class="field full">
+          <label for="pImageUrl">آدرس تصویر (اختیاری)</label>
+          <input id="pImageUrl" type="url" placeholder="https://...">
+        </div>
+
+        <div class="field full">
+          <label for="pDescription">توضیحات</label>
+          <textarea id="pDescription" placeholder="توضیحات محصول"></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="pSpecs">مشخصات فنی (هر مورد در یک خط، به شکل: عنوان: مقدار)</label>
+          <textarea id="pSpecs" placeholder="توان: ...&#10;ظرفیت: ...&#10;ابعاد: ..."></textarea>
+        </div>
+
+        <div class="field full" style="display:flex;gap:9px;flex-direction:row;flex-wrap:wrap">
+          <button class="btn primary" id="saveProductBtn" type="submit">ذخیره محصول</button>
+          <button class="btn light hidden" id="cancelEditBtn" type="button" onclick="resetProductForm()">لغو ویرایش</button>
+        </div>
+      </form>
+
+      <div class="notice">فقط حساب مدیر تأییدشده امکان ثبت، ویرایش و حذف محصول را دارد. تصاویر در فضای product-images ذخیره می‌شوند.</div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <div>
+          <h3 style="margin:0">محصولات ثبت‌شده</h3>
+          <p class="desc">مدیریت و ویرایش محصولات فروشگاه</p>
+        </div>
+        <button class="btn light" onclick="loadAdminProducts()">بروزرسانی</button>
+      </div>
+      <div id="adminProductsList">
+        <div class="empty">در حال دریافت فهرست محصولات...</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:15px">
+    <button class="btn light" onclick="logoutAdmin()">خروج از پنل</button>
+  </div>
+</section>
 </main>
 <footer><div class="wrap"><strong>AzaranSanat | آذران صنعت</strong><br>فروشگاه تخصصی ماشین‌آلات و تجهیزات کشاورزی<br>© تمامی حقوق برای آذران صنعت محفوظ است. <button class="text-link" style="margin-right:10px" onclick="showPage('adminLogin')">ورود مدیریت</button></div></footer>
 <nav class="bottom-nav" aria-label="منوی اصلی">
