@@ -1222,7 +1222,14 @@ document.getElementById('adminLoginForm').addEventListener('submit',async e=>{
  toast('ورود مدیر با موفقیت انجام شد.');showPage('admin');
 });
 async function logoutAdmin(){
- await supabaseClient.auth.signOut();adminSession=false;showPage('home');
+ if(adminSupportPolling){
+  clearInterval(adminSupportPolling);
+  adminSupportPolling=null;
+ }
+ adminSupportSelectedId=null;
+ await supabaseClient.auth.signOut();
+ adminSession=false;
+ showPage('home');
 }
 supabaseClient.auth.onAuthStateChange((_event,session)=>{
  if(!session)adminSession=false;
