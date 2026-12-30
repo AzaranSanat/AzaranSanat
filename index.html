@@ -443,6 +443,14 @@ footer{margin-top:45px;background:#0c3023;color:#bcd3c4;padding:25px 0;text-alig
 </nav>
 <div id="toast" class="toast"></div>
 <script>
+window.addEventListener('error', function(e) {
+  alert('خطای جاوااسکریپت: ' + e.message + '\nخط: ' + e.lineno);
+});
+window.addEventListener('unhandledrejection', function(e) {
+  alert('خطای اجرا: ' + (e.reason?.message || e.reason));
+});
+</script>
+  <script>
 const SUPABASE_URL = 'https://gvfutkduocqplltqfgeg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_eFE0vVUaJSuQby3JwCuhcA_EsboArqX';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
