@@ -1111,7 +1111,34 @@ function closeAdminSupportChat(){
  document.getElementById('adminSupportChat').classList.add('hidden');
  document.getElementById('adminSupportInput').value='';
 }
+async function deleteAdminSupportConversation(){
+ if(!adminSession || !adminSupportSelectedId)return;
 
+ const ok=confirm('این گفتگو و تمام پیام‌های آن برای هر دو طرف به‌طور دائمی حذف شود؟');
+ if(!ok)return;
+
+ try{
+  const {data,error}=await supabaseClient.rpc(
+   'admin_delete_support_conversation',
+   {p_conversation_id:adminSupportSelectedId}
+  );
+
+  if(error)throw error;
+  if(!data?.success)throw new Error('حذف گفتگو انجام نشد.');
+
+  adminSupportSelectedId=null;
+
+  document.getElementById('adminSupportChat').classList.add('hidden');
+  document.getElementById('adminSupportInput').value='';
+
+  await loadAdminSupportConversations();
+
+  toast('گفتگو و پیام‌های آن برای هر دو طرف حذف شد.');
+ }catch(err){
+  console.error(err);
+  toast('حذف گفتگو انجام نشد: '+err.message);
+ }
+}
 async function loadAdminSupportMessages(silent=false){
  if(!adminSession || !adminSupportSelectedId || adminSupportMessagesBusy)return;
 
