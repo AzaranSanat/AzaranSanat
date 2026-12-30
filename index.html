@@ -606,26 +606,7 @@ document.getElementById('trackingForm').addEventListener('submit',async e=>{
   box.innerHTML='<div class="notice">دریافت وضعیت سفارش با خطا مواجه شد. دوباره تلاش کنید.</div>';
  }
 });
-async function loadCustomerMessages(){
- const code=document.getElementById('chatTrackingCode').value.trim();const secret=document.getElementById('chatSecretInput').value.trim();
- if(!code||!secret){toast('هر دو کد را وارد کنید.');return false;}
- const box=document.getElementById('chatMessages');box.innerHTML='<div class="empty">در حال دریافت پیام‌ها...</div>';
- const {data,error}=await supabaseClient.rpc('get_order_messages',{p_tracking_code:code,p_chat_secret:secret});
- if(error||!data||data.success!==true){box.innerHTML='<div class="empty">کدها معتبر نیستند یا دریافت پیام‌ها انجام نشد.</div>';activeChat=null;return false;}
- activeChat={code,secret};renderChatMessages(data.messages||[]);return true;
-}
-function renderChatMessages(messages){
- const box=document.getElementById('chatMessages');
- if(!messages.length){box.innerHTML='<div class="empty" style="border:0;background:transparent">هنوز پیامی در این گفت‌وگو وجود ندارد.</div>';return;}
- box.innerHTML=messages.map(m=>`<div class="bubble ${m.sender==='customer'?'customer':'seller'}"><strong>${m.sender==='customer'?'شما':'آذران صنعت'}</strong><div>${escapeHTML(m.message)}</div><small>${new Date(m.created_at).toLocaleString('fa-IR')}</small></div>`).join('');box.scrollTop=box.scrollHeight;
-}
-document.getElementById('chatAccessForm').addEventListener('submit',async e=>{e.preventDefault();await loadCustomerMessages();});
-document.getElementById('chatForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!activeChat){toast('ابتدا با کدهای سفارش وارد گفت‌وگو شوید.');return;}
- const input=document.getElementById('chatInput');const message=input.value.trim();if(!message)return;
- const {data,error}=await supabaseClient.rpc('send_customer_message',{p_tracking_code:activeChat.code,p_chat_secret:activeChat.secret,p_message:message});
- if(error||!data||data.success!==true){toast('ارسال پیام انجام نشد.');return;}input.value='';await loadCustomerMessages();
-});
+
 function showAdminTab(tab){
  document.getElementById('adminOrdersTab').classList.toggle('hidden',tab!=='orders');
  document.getElementById('adminProductsTab').classList.toggle('hidden',tab!=='products');
