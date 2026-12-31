@@ -2744,9 +2744,32 @@ select:focus-visible{
 </main>
 <footer><div class="wrap"><strong>AzaranSanat | آذران صنعت</strong><br>فروشگاه تخصصی ماشین‌آلات و تجهیزات کشاورزی<br>© تمامی حقوق برای آذران صنعت محفوظ است. <button class="text-link" style="margin-right:10px" onclick="showPage('adminLogin')">ورود مدیریت</button></div></footer>
 <nav class="bottom-nav" aria-label="منوی اصلی">
-<button class="nav-item" data-nav="services" onclick="filterCategory('services')"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z"/></svg><span>خدمات</span></button>
-<button class="nav-item" data-nav="equipment" onclick="filterCategory('equipment')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg><span>تجهیزات</span></button>
-<button class="nav-item" data-nav="machinery" onclick="filterCategory('machinery')"><svg viewBox="0 0 24 24"><path d="M3 16h18l-2-6h-5l-2-4H7l-2 7H3z"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg><span>ماشین‌آلات</span></button>
+
+<button class="nav-item" data-nav="services" onclick="filterCategory('services')">
+<svg viewBox="0 0 24 24">
+<path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z"/>
+</svg>
+<span>خدمات</span>
+</button>
+
+<button class="nav-item" data-nav="equipment" onclick="filterCategory('equipment')">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="8"/>
+<circle cx="12" cy="12" r="3"/>
+<path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>
+</svg>
+<span>تجهیزات</span>
+</button>
+
+<button class="nav-item" data-nav="machinery" onclick="filterCategory('machinery')">
+<svg viewBox="0 0 24 24">
+<path d="M3 16h18l-2-6h-5l-2-4H7l-2 7H3z"/>
+<circle cx="7" cy="18" r="2.5"/>
+<circle cx="17" cy="18" r="2.5"/>
+</svg>
+<span>ماشین‌آلات</span>
+</button>
+
 <button class="nav-item" data-nav="magazine" onclick="showPage('magazine')">
 <svg viewBox="0 0 24 24">
 <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/>
@@ -2754,6 +2777,14 @@ select:focus-visible{
 </svg>
 <span>مجله</span>
 </button>
+
+<button class="nav-item" data-nav="chat" onclick="showPage('chat')">
+<svg viewBox="0 0 24 24">
+<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+</svg>
+<span>چت با فروشنده</span>
+</button>
+
 </nav>
 <button class="nav-item" data-nav="chat" onclick="showPage('chat')">
 <svg viewBox="0 0 24 24">
