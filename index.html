@@ -3394,7 +3394,183 @@ document.getElementById('adminLoginForm').addEventListener('submit',async e=>{
  adminSession=true;button.disabled=false;button.textContent='ورود به پنل';
  toast('ورود مدیر با موفقیت انجام شد.');showPage('admin');
 });
-async function logoutAdmin(){
+
+let adminMagazineBusy = false;
+
+function resetMagazineForm(){
+  document.getElementById('magazineAdminForm').reset();
+  document.getElementById('editArticleId').value='';
+  document.getElementById('articleAuthor').value='تیم آذران صنعت';
+  document.getElementById('saveArticleBtn').textContent='ذخیره مقاله';
+  document.getElementById('cancelArticleEditBtn').classList.add('hidden');
+}
+
+async function loadAdminMagazineArticles(){
+  if(!adminSession || adminMagazineBusy)return;
+
+  adminMagazineBusy=true;
+  const box=document.getElementById('adminMagazineList');
+
+  box.innerHTML='<div class="empty">در حال دریافت مقالات...</div>';
+
+  try{
+    const {data,error}=await supabaseClient
+      .from('magazine_articles')
+      .select('*')
+      .order('created_at',{ascending:false});
+
+    if(error)throw error;
+
+    if(!data || !data.length){
+      box.innerHTML='<div class="empty">هنوز مقاله‌ای ثبت نشده است.</div>';
+      return;
+    }
+
+    box.innerHTML=data.map(article=>`
+      <article style="border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px">
+        <strong>${escapeHTML(article.title)}</strong>
+
+        <p class="desc">${escapeHTML(article.summary||'بدون خلاصه')}</p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+          <span class="badge">
+            ${article.is_published?'منتشرشده':'پیش‌نویس'}
+          </span>
+          <span class="desc">
+            نویسنده: ${escapeHTML(article.author||'تیم آذران صنعت')}
+          </span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn light" onclick="editMagazineArticle('${article.id}')">ویرایش</button>
+          <button class="btn light" onclick="deleteMagazineArticle('${article.id}')">حذف</button>
+        </div>
+      </article>
+    `).join('');
+
+    window.adminMagazineArticles=data;
+
+  }catch(err){
+    console.error(err);
+    box.innerHTML='<div class="notice">خطا در دریافت مقالات: '+escapeHTML(err.message)+'</div>';
+  }finally{
+    adminMagazineBusy=false;
+  }
+}
+
+function editMagazineArticle(id){
+  const article=(window.adminMagazineArticles||[]).find(a=>a.id===id);
+  if(!article)return;
+
+  document.getElementById('editArticleId').value=article.id;
+  document.getElementById('articleTitle').value=article.title||'';
+  document.getElementById('articleSummary').value=article.summary||'';
+  document.getElementById('articleContent').value=article.content||'';
+  document.getElementById('articleCategory').value=article.category||'education';
+  document.getElementById('articleAuthor').value=article.author||'تیم آذران صنعت';
+  document.getElementById('articleCoverImage').value=article.cover_image||'';
+  document.getElementById('articlePublished').value=String(article.is_published);
+
+  document.getElementById('saveArticleBtn').textContent='ذخیره تغییرات';
+  document.getElementById('cancelArticleEditBtn').classList.remove('hidden');
+
+  document.getElementById('magazineAdminTab').scrollIntoView({behavior:'smooth'});
+}
+
+async function deleteMagazineArticle(id){
+  if(!adminSession)return;
+  if(!confirm('آیا از حذف دائمی این مقاله مطمئن هستید؟'))return;
+
+  try{
+    const {error}=await supabaseClient
+      .from('magazine_articles')
+      .delete()
+      .eq('id',id);
+
+    if(error)throw error;
+
+    toast('مقاله حذف شد.');
+    await loadAdminMagazineArticles();
+
+  }catch(err){
+    console.error(err);
+    toast('خطا در حذف مقاله: '+err.message);
+  }
+}
+
+document.getElementById('magazineAdminForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+
+  if(!adminSession){
+    toast('ابتدا وارد حساب مدیر شوید.');
+    return;
+  }
+
+  const title=document.getElementById('articleTitle').value.trim();
+  const summary=document.getElementById('articleSummary').value.trim();
+  const content=document.getElementById('articleContent').value.trim();
+  const category=document.getElementById('articleCategory').value;
+  const author=document.getElementById('articleAuthor').value.trim();
+  const cover=document.getElementById('articleCoverImage').value.trim();
+  const published=document.getElementById('articlePublished').value==='true';
+  const editId=document.getElementById('editArticleId').value;
+
+  if(!title || !content){
+    toast('عنوان و متن مقاله الزامی هستند.');
+    return;
+  }
+
+  if(cover && !/^https:\/\//i.test(cover)){
+    toast('آدرس تصویر باید با https شروع شود.');
+    return;
+  }
+
+  const btn=document.getElementById('saveArticleBtn');
+  btn.disabled=true;
+  btn.textContent='در حال ذخیره...';
+
+  try{
+    const articleData={
+      title,
+      summary,
+      content,
+      category,
+      author:author||'تیم آذران صنعت',
+      cover_image:cover||null,
+      is_published:published,
+      updated_at:new Date().toISOString()
+    };
+
+    let result;
+
+    if(editId){
+      result=await supabaseClient
+        .from('magazine_articles')
+        .update(articleData)
+        .eq('id',editId);
+    }else{
+      result=await supabaseClient
+        .from('magazine_articles')
+        .insert(articleData);
+    }
+
+    if(result.error)throw result.error;
+
+    toast(editId?'تغییرات مقاله ذخیره شد.':'مقاله با موفقیت ثبت شد.');
+
+    resetMagazineForm();
+    await loadAdminMagazineArticles();
+
+  }catch(err){
+    console.error(err);
+    toast('ذخیره مقاله انجام نشد: '+err.message);
+  }finally{
+    btn.disabled=false;
+    btn.textContent=document.getElementById('editArticleId').value?'ذخیره تغییرات':'ذخیره مقاله';
+  }
+});
+
+    async function logoutAdmin(){
  if(adminSupportPolling){
   clearInterval(adminSupportPolling);
   adminSupportPolling=null;
