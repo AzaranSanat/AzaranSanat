@@ -3616,7 +3616,140 @@ document.getElementById('magazineAdminForm').addEventListener('submit',async fun
     btn.textContent=document.getElementById('editArticleId').value?'ذخیره تغییرات':'ذخیره مقاله';
   }
 });
+// ===============================
+// PUBLIC MAGAZINE
+// ===============================
 
+let magazineArticles = [];
+
+const magazineCategoryNames = {
+  education:'آموزش کشاورزی',
+  machinery:'ماشین‌آلات کشاورزی',
+  technology:'فناوری',
+  news:'اخبار کشاورزی',
+  guides:'راهنمای خرید',
+  other:'سایر'
+};
+
+async function loadMagazineArticles(){
+
+  const box=document.getElementById('magazinePublicList');
+
+  if(!box)return;
+
+  box.innerHTML='<div class="empty">در حال دریافت مقالات...</div>';
+
+  try{
+
+    const {data,error}=await supabaseClient
+      .from('magazine_articles')
+      .select('id,title,summary,cover_image,category,author,created_at')
+      .eq('is_published',true)
+      .order('created_at',{ascending:false});
+
+    if(error)throw error;
+
+    magazineArticles=data||[];
+
+    if(!magazineArticles.length){
+      box.innerHTML='<div class="empty">هنوز مقاله‌ای منتشر نشده است.</div>';
+      return;
+    }
+
+    box.innerHTML=magazineArticles.map(article=>{
+
+      const cover=article.cover_image &&
+        /^https:\/\//i.test(article.cover_image)
+        ? `<img src="${escapeHTML(article.cover_image)}"
+             alt="${escapeHTML(article.title)}"
+             style="width:100%;height:190px;object-fit:cover;border-radius:12px">`
+        : '';
+
+      return `
+        <article class="panel" style="overflow:hidden">
+
+          ${cover}
+
+          <div style="margin-top:12px">
+            <span class="badge">
+              ${escapeHTML(magazineCategoryNames[article.category]||'مجله')}
+            </span>
+
+            <h3 style="line-height:1.8">
+              ${escapeHTML(article.title)}
+            </h3>
+
+            <p class="desc" style="line-height:1.9">
+              ${escapeHTML(article.summary||'برای مطالعه این مقاله وارد شوید.')}
+            </p>
+
+            <button class="btn primary"
+              onclick="openMagazineArticle('${article.id}')">
+              مطالعه مقاله
+            </button>
+          </div>
+
+        </article>
+      `;
+
+    }).join('');
+
+  }catch(err){
+
+    console.error(err);
+
+    box.innerHTML=
+      '<div class="notice">خطا در دریافت مقالات: '+
+      escapeHTML(err.message)+'</div>';
+
+  }
+}
+
+
+function openMagazineArticle(id){
+
+  const article=magazineArticles.find(a=>a.id===id);
+
+  if(!article)return;
+
+  document.getElementById('publicArticleTitle').textContent=article.title||'';
+
+  document.getElementById('publicArticleCategory').textContent=
+    magazineCategoryNames[article.category]||'مجله';
+
+  document.getElementById('publicArticleMeta').textContent=
+    'نویسنده: '+(article.author||'تیم آذران صنعت');
+
+  document.getElementById('publicArticleSummary').textContent=
+    article.summary||'';
+
+  document.getElementById('publicArticleContent').textContent=
+    article.content||'';
+
+  const coverBox=document.getElementById('publicArticleCover');
+
+  if(article.cover_image && /^https:\/\//i.test(article.cover_image)){
+
+    const img=document.createElement('img');
+
+    img.src=article.cover_image;
+    img.alt=article.title||'تصویر مقاله';
+    img.style.width='100%';
+    img.style.maxHeight='380px';
+    img.style.objectFit='cover';
+    img.style.borderRadius='16px';
+
+    coverBox.replaceChildren(img);
+
+  }else{
+
+    coverBox.replaceChildren();
+
+  }
+
+  showPage('magazineArticle');
+
+}
     async function logoutAdmin(){
  if(adminSupportPolling){
   clearInterval(adminSupportPolling);
