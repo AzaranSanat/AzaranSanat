@@ -2836,6 +2836,11 @@ function showPage(name){
   if(name==='cart')renderCart();
   if(name==='chat')openSupportChat();
 
+  // Magazine
+  if(name==='magazine'){
+    loadMagazineArticles();
+  }
+
   if(name==='admin'&&adminSession){
     showAdminTab('orders');
     loadAdminOrders();
