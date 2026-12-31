@@ -2659,6 +2659,54 @@ select:focus-visible{
     <button class="btn light" onclick="logoutAdmin()">خروج از پنل</button>
   </div>
 </section>
+<!-- Magazine Page -->
+<section id="magazinePage" class="page">
+
+  <div class="section-head">
+    <div>
+      <h2>مجله آذران صنعت</h2>
+      <p class="desc">دانش، فناوری و تازه‌های دنیای کشاورزی</p>
+    </div>
+  </div>
+
+  <div id="magazinePublicList" class="product-grid">
+    <div class="empty">در حال دریافت مقالات...</div>
+  </div>
+
+</section>
+
+<!-- Magazine Article Page -->
+<section id="magazineArticlePage" class="page">
+
+  <button class="btn light" onclick="showPage('magazine')">
+    بازگشت به مجله
+  </button>
+
+  <article class="panel" style="margin-top:16px">
+
+    <div id="publicArticleCover"></div>
+
+    <div style="margin-top:20px">
+      <span id="publicArticleCategory" class="badge"></span>
+
+      <h1 id="publicArticleTitle" style="line-height:1.8"></h1>
+
+      <div class="desc" id="publicArticleMeta"></div>
+
+      <p id="publicArticleSummary"
+         style="font-size:16px;line-height:2;color:var(--muted)">
+      </p>
+
+      <div style="height:1px;background:var(--line);margin:20px 0"></div>
+
+      <div id="publicArticleContent"
+           style="line-height:2.2;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere">
+      </div>
+    </div>
+
+  </article>
+
+</section>
 </main>
 <footer><div class="wrap"><strong>AzaranSanat | آذران صنعت</strong><br>فروشگاه تخصصی ماشین‌آلات و تجهیزات کشاورزی<br>© تمامی حقوق برای آذران صنعت محفوظ است. <button class="text-link" style="margin-right:10px" onclick="showPage('adminLogin')">ورود مدیریت</button></div></footer>
 <nav class="bottom-nav" aria-label="منوی اصلی">
