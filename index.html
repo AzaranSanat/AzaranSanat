@@ -2583,7 +2583,78 @@ select:focus-visible{
       </div>
     </div>
   </div>
+<div id="adminMagazineTab" class="hidden">
 
+  <div class="panel">
+    <h3 style="margin-top:0">مدیریت مجله آذران صنعت</h3>
+    <p class="desc">ایجاد و مدیریت مقالات تخصصی کشاورزی</p>
+
+    <form id="magazineAdminForm" class="form-grid" style="margin-top:18px">
+
+      <input type="hidden" id="editArticleId">
+
+      <div class="field full">
+        <label for="articleTitle">عنوان مقاله *</label>
+        <input id="articleTitle" required maxlength="180" placeholder="عنوان مقاله">
+      </div>
+
+      <div class="field full">
+        <label for="articleSummary">خلاصه مقاله</label>
+        <textarea id="articleSummary" maxlength="500" placeholder="خلاصه مقاله"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="articleCategory">دسته‌بندی</label>
+        <select id="articleCategory">
+          <option value="education">آموزش کشاورزی</option>
+          <option value="machinery">ماشین‌آلات کشاورزی</option>
+          <option value="technology">فناوری</option>
+          <option value="news">اخبار کشاورزی</option>
+          <option value="guides">راهنمای خرید</option>
+          <option value="other">سایر</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="articleAuthor">نویسنده</label>
+        <input id="articleAuthor" value="تیم آذران صنعت">
+      </div>
+
+      <div class="field full">
+        <label for="articleCoverImage">آدرس تصویر کاور</label>
+        <input id="articleCoverImage" type="url" placeholder="https://...">
+      </div>
+
+      <div class="field full">
+        <label for="articleContent">متن کامل مقاله *</label>
+        <textarea id="articleContent" rows="12" required placeholder="متن مقاله را بنویسید..."></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="articlePublished">وضعیت مقاله</label>
+        <select id="articlePublished">
+          <option value="false">پیش‌نویس</option>
+          <option value="true">انتشار مقاله</option>
+        </select>
+      </div>
+
+      <div class="field full" style="display:flex;gap:9px;flex-wrap:wrap">
+        <button class="btn primary" id="saveArticleBtn" type="submit">ذخیره مقاله</button>
+        <button class="btn light hidden" id="cancelArticleEditBtn" type="button" onclick="resetMagazineForm()">لغو ویرایش</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>مقالات ثبت‌شده</h3>
+    <button class="btn light" onclick="loadAdminMagazineArticles()">بروزرسانی</button>
+    <div id="adminMagazineList">
+      <div class="empty">هنوز فهرست مقالات دریافت نشده است.</div>
+    </div>
+  </div>
+
+</div>
   <div style="margin-top:15px">
     <button class="btn light" onclick="logoutAdmin()">خروج از پنل</button>
   </div>
